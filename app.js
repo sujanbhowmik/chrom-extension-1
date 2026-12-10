@@ -19,6 +19,26 @@ function escapeHTML(str) {
         .replace(/"/g, "&quot;");
 }
 
+function renderTickerBanner(tickerRaw) {
+    const parts = String(tickerRaw || "")
+        .split("•")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+    if (!parts.length) return "";
+
+    const toneClasses = ["ticker-gold", "ticker-gold", "ticker-warm", "ticker-silver"];
+    const itemsHtml = parts
+        .map((part, idx) => {
+            const tone = toneClasses[idx % toneClasses.length];
+            const dot = idx < parts.length - 1 ? `<span class="ticker-dot">•</span>` : "";
+            return `<span class="ticker-part ${tone}">${escapeHTML(part)}</span>${dot}`;
+        })
+        .join("");
+
+    return `<span class="ticker-star">☆</span>${itemsHtml}`;
+}
+
 function renderFeatureCard(item) {
     const badgeClass = item.isFree ? "cost-free" : "cost-paid";
     const openClass = item.defaultOpen ? "open" : "";
@@ -58,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("extTitle").textContent = data.title;
     document.getElementById("versionBadge").textContent = data.versionBadge;
     document.getElementById("toolsBadge").textContent = data.toolsBadge;
-    document.getElementById("tickerText").textContent = data.ticker;
+    document.getElementById("tickerText").innerHTML = renderTickerBanner(data.ticker);
     document.getElementById("heroSummary").textContent = data.heroSummary;
     document.getElementById("heroSubnote").textContent = data.heroSubnote;
     document.getElementById("calloutDesc").textContent = data.calloutDesc;
@@ -92,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("v10FeaturesList").innerHTML = v10Features.map(renderFeatureCard).join("");
     document.getElementById("coreFeaturesList").innerHTML = coreFeatures.map(renderFeatureCard).join("");
 
-    // Accordion Toggle Interaction
     document.querySelectorAll(".acc-header").forEach((btn) => {
         btn.addEventListener("click", () => {
             const card = btn.closest(".acc-item");
