@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Name - স্বাগতম ও পরিচিতি</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .ext-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .version-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 1.5rem 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .status-pill {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* How to use / Pin Extension */
+        .guide-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .step-num {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        /* Changelog / What's New */
+        .changelog {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .changelog ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+            color: var(--text-muted);
+        }
+
+        .changelog li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">🧩</div>
+            <span class="ext-title">আপনার এক্সটেনশনের নাম</span>
+        </div>
+        <span class="version-badge">v1.0.0</span>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="status-pill">✅ সফলভাবে ইনস্টল / আপডেট হয়েছে!</span>
+        <h1>আপনার ব্রাউজিং অভিজ্ঞতাকে করুন আরও সহজ ও দ্রুত</h1>
+        <p>এই এক্সটেনশনটি ব্যবহার করার জন্য আপনাকে অসংখ্য ধন্যবাদ। নিচে এর মূল ফিচার এবং ব্যবহারবিধি সংক্ষেপে তুলে ধরা হলো।</p>
+        <div class="btn-group">
+            <a href="https://github.com/your-username/your-repo" target="_blank" class="btn btn-primary">GitHub রিপোজিটরি দেখুন</a>
+            <a href="#how-to-use" class="btn btn-outline">কীভাবে ব্যবহার করবেন?</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Features -->
+        <h2 class="section-title">প্রধান ফিচারসমূহ</h2>
+        <div class="features-grid">
+            <div class="card">
+                <h3>⚡ দ্রুত ও হালকা</h3>
+                <p>ব্রাউজারের কোনো গতি না কমিয়েই ব্যাকগ্রাউন্ডে অত্যন্ত স্মুথভাবে কাজ করে।</p>
+            </div>
+            <div class="card">
+                <h3>🔒 শতভাগ নিরাপদ</h3>
+                <p>আপনার কোনো ব্যক্তিগত তথ্য সংরক্ষণ বা শেয়ার করা হয় না। সম্পূর্ণ ওপেন-সোর্স কোড।</p>
+            </div>
+            <div class="card">
+                <h3>🎨 সহজ ইন্টারফেস</h3>
+                <p>মাত্র এক ক্লিকেই সব অপশন নিয়ন্ত্রণ করার জন্য পরিচ্ছন্ন ও আধুনিক ডিজাইন।</p>
+            </div>
+        </div>
+
+        <!-- How to Use -->
+        <div class="guide-box" id="how-to-use">
+            <h2>শুরু করার নিয়ম (Quick Start)</h2>
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-num">১</div>
+                    <div>
+                        <strong>এক্সটেনশন পিন করুন</strong>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">ক্রোমের উপরে ডানদিকে Puzzle (🧩) আইকনে ক্লিক করে এক্সটেনশনটি পিন করুন।</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">২</div>
+                    <div>
+                        <strong>আইকনে ক্লিক করুন</strong>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">টুলবার থেকে এক্সটেনশন আইকনে ক্লিক করে পপ-আপ মেনু ওপেন করুন।</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">৩</div>
+                    <div>
+                        <strong>সেটিংস কাস্টমাইজ করুন</strong>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">আপনার প্রয়োজন অনুযায়ী অপশনগুলো চালু বা বন্ধ করে ব্যবহার শুরু করুন।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Changelog -->
+        <div class="changelog">
+            <h2>নতুন আপডেটে কী কী থাকছে? (v1.0.0)</h2>
+            <ul>
+                <li>প্রাথমিক রিলিজ এবং কোর ফাংশনালিটি যুক্ত করা হয়েছে।</li>
+                <li>ডার্ক ও লাইট মোড সামঞ্জস্যপূর্ণ ইউজার ইন্টারফেস।</li>
+                <li>বাগ ফিক্স এবং পারফরম্যান্স উন্নত করা হয়েছে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 আপনার এক্সটেনশনের নাম | ওপেন-সোর্স প্রজেক্ট • <a href="https://github.com/your-username/your-repo/issues" target="_blank">সমস্যা জানান (Report Issue)</a></p>
+    </footer>
+
+</body>
+</html>
