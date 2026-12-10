@@ -1,4 +1,5 @@
 const STORAGE_KEY = "ivap_site_data_v1";
+const AUTH_KEY = "ivap_admin_logged";
 let currentData = null;
 
 function loadData() {
@@ -16,6 +17,16 @@ function showToast(msg) {
     setTimeout(() => toast.classList.add("hidden"), 3500);
 }
 
+function updateKpiStats() {
+    const total = currentData.features.length;
+    const freeCount = currentData.features.filter((f) => f.isFree).length;
+    const paidCount = total - freeCount;
+
+    document.getElementById("kpiTotal").textContent = total;
+    document.getElementById("kpiFree").textContent = freeCount;
+    document.getElementById("kpiPaid").textContent = paidCount;
+}
+
 function populateAdminForm() {
     document.getElementById("inpTitle").value = currentData.title || "";
     document.getElementById("inpVersion").value = currentData.versionBadge || "";
@@ -27,19 +38,25 @@ function populateAdminForm() {
     document.getElementById("inpCalloutDesc").value = currentData.calloutDesc || "";
     document.getElementById("inpFbUrl").value = currentData.fbUrl || "";
 
+    updateKpiStats();
     renderAdminFeatures();
 }
 
-function renderAdminFeatures() {
+function renderAdminFeatures(filterQuery = "") {
     const container = document.getElementById("adminFeaturesContainer");
     container.innerHTML = "";
+    const q = filterQuery.trim().toLowerCase();
 
     currentData.features.forEach((feat, index) => {
+        if (q && !(feat.title || "").toLowerCase().includes(q) && !(feat.subtitle || "").toLowerCase().includes(q)) {
+            return;
+        }
+
         const div = document.createElement("div");
         div.className = "admin-feature-item";
         div.innerHTML = `
             <div class="admin-feature-top">
-                <strong>#${index + 1} — ${feat.title || "নতুন ফিচার"}</strong>
+                <strong>#${index + 1} — ${feat.icon || "✨"} ${feat.title || "নতুন ফিচার"}</strong>
                 <button type="button" class="btn-admin-danger" data-del="${index}">🗑️ মুছুন</button>
             </div>
             <div class="form-grid">
@@ -60,15 +77,15 @@ function renderAdminFeatures() {
                     <input type="text" data-field="title" data-idx="${index}" value="${(feat.title || "").replace(/"/g, "&quot;")}">
                 </div>
                 <div class="form-group">
-                    <label>ক্রেডিট ব্যাজ টেক্সট (যেমন: 100% FREE বা 0.30 Cr)</label>
+                    <label>ক্রেডিট ব্যাজ টেক্সট</label>
                     <input type="text" data-field="badgeText" data-idx="${index}" value="${(feat.badgeText || "").replace(/"/g, "&quot;")}">
                 </div>
                 <div class="form-group full-col">
-                    <label>সাব-টাইটেল (সংক্ষিপ্ত পরিচিতি)</label>
+                    <label>সাব-টাইটেল</label>
                     <input type="text" data-field="subtitle" data-idx="${index}" value="${(feat.subtitle || "").replace(/"/g, "&quot;")}">
                 </div>
                 <div class="form-group full-col">
-                    <label>বিস্তারিত বিবরণ (ক্লিক করলে যা দেখাবে)</label>
+                    <label>বিস্তারিত বিবরণ</label>
                     <textarea rows="2" data-field="description" data-idx="${index}">${feat.description || ""}</textarea>
                 </div>
                 <div class="form-group full-col">
@@ -96,8 +113,13 @@ function renderAdminFeatures() {
             const idx = Number(e.target.dataset.idx);
             const field = e.target.dataset.field;
             let val = e.target.value;
-            if (field === "isFree") val = val === "true";
-            currentData.features[idx][field] = val;
+            if (field === "isFree") {
+                val = val === "true";
+                currentData.features[idx][field] = val;
+                updateKpiStats();
+            } else {
+                currentData.features[idx][field] = val;
+            }
         });
     });
 
@@ -105,7 +127,8 @@ function renderAdminFeatures() {
         btn.addEventListener("click", (e) => {
             const idx = Number(e.target.dataset.del);
             currentData.features.splice(idx, 1);
-            renderAdminFeatures();
+            updateKpiStats();
+            renderAdminFeatures(document.getElementById("searchFeatureInput").value);
         });
     });
 }
@@ -133,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginBox = document.getElementById("loginBox");
     const adminDashboard = document.getElementById("adminDashboard");
     const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
     const passInput = document.getElementById("adminPassInput");
     const loginError = document.getElementById("loginError");
 
@@ -142,21 +166,37 @@ document.addEventListener("DOMContentLoaded", () => {
         populateAdminForm();
     }
 
-    if (sessionStorage.getItem("ivap_admin_logged") === "1") {
+    function lockAdmin() {
+        sessionStorage.removeItem(AUTH_KEY);
+        passInput.value = "";
+        loginError.textContent = "";
+        adminDashboard.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+    }
+
+    if (sessionStorage.getItem(AUTH_KEY) === "1") {
         unlockAdmin();
     }
 
     loginBtn.addEventListener("click", () => {
         if (passInput.value === currentData.adminPassword) {
-            sessionStorage.setItem("ivap_admin_logged", "1");
+            sessionStorage.setItem(AUTH_KEY, "1");
             unlockAdmin();
         } else {
             loginError.textContent = "ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।";
         }
     });
 
+    logoutBtn.addEventListener("click", () => {
+        lockAdmin();
+    });
+
     passInput.addEventListener("keypress", (e) => {
         if (e.key === "Enter") loginBtn.click();
+    });
+
+    document.getElementById("searchFeatureInput").addEventListener("input", (e) => {
+        renderAdminFeatures(e.target.value);
     });
 
     document.getElementById("addFeatureBtn").addEventListener("click", () => {
@@ -173,13 +213,14 @@ document.addEventListener("DOMContentLoaded", () => {
             howToUse: "Step 1 > Step 2 > Step 3",
             costDetail: "0 Credits (100% FREE)."
         });
-        renderAdminFeatures();
+        updateKpiStats();
+        renderAdminFeatures(document.getElementById("searchFeatureInput").value);
     });
 
     document.getElementById("saveLocalBtn").addEventListener("click", () => {
         syncTopFieldsToData();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
-        showToast("✅ ব্রাউজারে সেভ হয়েছে! 'লাইভ পেজ দেখুন' বাটনে ক্লিক করে প্রিভিউ দেখতে পারেন।");
+        showToast("✅ ব্রাউজারে সেভ হয়েছে! 'লাইভ পেজ' বাটনে ক্লিক করে প্রিভিউ দেখতে পারেন।");
     });
 
     document.getElementById("exportDataBtn").addEventListener("click", () => {
