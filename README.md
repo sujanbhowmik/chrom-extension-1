@@ -1,2 +1,16 @@
-# chrom-extension-1
-indian-visa-autofill-chrom-extension
+# Chrome Extension Landing & Update Page
+
+এই রিপোজিটরিতে গুগল ক্রোম এক্সটেনশনের পরিচিতি, ব্যবহারবিধি এবং আপডেট নোট দেখানোর জন্য একটি স্ট্যাটিক ওয়েবসাইট রয়েছে।
+
+## ফাইল কাঠামো
+
+- `index.html` — মূল পরিচিতি ও আপডেট পাতা
+- `styles.css` — পেজের ডিজাইন ও রেসপনসিভ স্টাইল
+- `script.js` — কনফিগারেশন ও কুয়েরি প্যারামিটার হ্যান্ডলিং (`?reason=install` বা `?reason=update`)
+
+## GitHub Pages-এ প্রকাশের নিয়ম
+
+1. এই ফাইলগুলো GitHub রিপোজিটরির `main` ব্রাঞ্চে আপলোড করুন।
+2. রিপোজিটরির **Settings > Pages** মেনুতে যান।
+3. **Branch** হিসেবে `main` এবং ফোল্ডার হিসেবে `/ (root)` নির্বাচন করে **Save** করুন।
+4. প্রকাশের পর `https://<username>.github.io/<repo-name>/` লিংকে পেজটি দেখা যাবে।
