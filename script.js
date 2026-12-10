@@ -1,45 +1,49 @@
-const extensionConfig = {
-    name: "আপনার এক্সটেনশনের নাম",
+const config = {
+    name: "Smart Extension",
+    extensionId: "pdobffaogpipbfihagnhgfooejfecald",
     version: "v1.0.0",
     repoUrl: "https://github.com/your-username/your-repo"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-    const extTitleEl = document.getElementById("extTitle");
-    const extVersionEl = document.getElementById("extVersion");
-    const changelogVersionEl = document.getElementById("changelogVersion");
-    const footerNameEl = document.getElementById("footerName");
-    const githubLinkEl = document.getElementById("githubLink");
-    const issueLinkEl = document.getElementById("issueLink");
-    const statusPillEl = document.getElementById("statusPill");
-    const yearEl = document.getElementById("year");
-
-    if (extTitleEl) extTitleEl.textContent = extensionConfig.name;
-    if (extVersionEl) extVersionEl.textContent = extensionConfig.version;
-    if (changelogVersionEl) changelogVersionEl.textContent = extensionConfig.version;
-    if (footerNameEl) footerNameEl.textContent = extensionConfig.name;
-
-    if (githubLinkEl) githubLinkEl.href = extensionConfig.repoUrl;
-    if (issueLinkEl) issueLinkEl.href = `${extensionConfig.repoUrl}/issues`;
-
     const params = new URLSearchParams(window.location.search);
-    const eventType = params.get("reason");
-    const verParam = params.get("v");
+    const reason = params.get("reason");
+    const ver = params.get("v") || config.version;
 
-    if (verParam && extVersionEl && changelogVersionEl) {
-        extVersionEl.textContent = verParam;
-        changelogVersionEl.textContent = verParam;
+    const brandBadge = document.getElementById("brandBadge");
+    const extName = document.getElementById("extName");
+    const extIdLabel = document.getElementById("extIdLabel");
+    const versionChip = document.getElementById("versionChip");
+    const metricVersion = document.getElementById("metricVersion");
+    const releaseTag = document.getElementById("releaseTag");
+    const statusBadge = document.getElementById("statusBadge");
+    const repoBtn = document.getElementById("repoBtn");
+    const supportLink = document.getElementById("supportLink");
+    const footerBrand = document.getElementById("footerBrand");
+    const yearText = document.getElementById("yearText");
+
+    if (brandBadge && config.name.trim()) {
+        brandBadge.textContent = config.name.trim().charAt(0).toUpperCase();
     }
+    if (extName) extName.textContent = config.name;
+    if (extIdLabel) extIdLabel.textContent = `ID: ${config.extensionId}`;
+    if (versionChip) versionChip.textContent = ver;
+    if (metricVersion) metricVersion.textContent = ver;
+    if (releaseTag) releaseTag.textContent = `Release ${ver}`;
+    if (footerBrand) footerBrand.textContent = config.name;
 
-    if (statusPillEl) {
-        if (eventType === "install") {
-            statusPillEl.textContent = "🎉 সফলভাবে ইনস্টল হয়েছে!";
-        } else if (eventType === "update") {
-            statusPillEl.textContent = "🔄 সফলভাবে আপডেট হয়েছে!";
+    if (repoBtn) repoBtn.href = config.repoUrl;
+    if (supportLink) supportLink.href = `${config.repoUrl}/issues`;
+
+    if (statusBadge) {
+        if (reason === "install") {
+            statusBadge.textContent = "🎉 সফলভাবে ইনস্টল হয়েছে";
+        } else if (reason === "update") {
+            statusBadge.textContent = "🔄 সফলভাবে আপডেট হয়েছে";
         }
     }
 
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+    if (yearText) {
+        yearText.textContent = new Date().getFullYear();
     }
 });
