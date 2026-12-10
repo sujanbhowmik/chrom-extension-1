@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - Indian Visa Autofill Pro</title>
+    <title>Admin Dashboard - Indian Visa Autofill Pro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="admin-body">
@@ -14,35 +14,56 @@
     <!-- Login Screen -->
     <div class="login-overlay" id="loginBox">
         <div class="login-card">
-            <h2>🔐 Admin Panel Login</h2>
+            <div class="login-icon-badge">🔐</div>
+            <h2>Admin Control Panel</h2>
             <p>কন্টেন্ট এডিট ও আপডেট করতে পাসওয়ার্ড দিন (ডিফল্ট: <code>admin123</code>)</p>
             <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড লিখুন...">
-            <button class="btn-admin-primary full-w" id="loginBtn">লগইন করুন</button>
+            <button class="btn-admin-primary full-w" id="loginBtn">লগইন করুন →</button>
             <p class="error-msg" id="loginError"></p>
-            <a href="index.html" class="back-home">← মূল পাতায় ফিরে যান</a>
+            <a href="index.html" class="back-home">← মূল পরিচিতি পাতায় ফিরে যান</a>
         </div>
     </div>
 
     <!-- Admin Dashboard -->
     <div class="admin-container hidden" id="adminDashboard">
         <header class="admin-topbar">
-            <div>
-                <h1>⚙️ Content Admin Panel</h1>
-                <p>এখানে পরিবর্তন করে <strong>Preview Save</strong> দিন অথবা GitHub-এর জন্য <strong>Download data.js</strong> করুন।</p>
+            <div class="admin-brand-info">
+                <span class="admin-badge-pill">ADMIN DASHBOARD</span>
+                <h1>Indian Visa Autofill Pro — কন্টেন্ট ম্যানেজার</h1>
+                <p>পরিবর্তন শেষে <strong>Save Preview</strong> দিন অথবা GitHub-এ আপলোডের জন্য <strong>Download data.js</strong> করুন।</p>
             </div>
             <div class="admin-actions">
-                <a href="index.html" target="_blank" class="btn-admin-outline">👁️ লাইভ পেজ দেখুন</a>
+                <a href="index.html" target="_blank" class="btn-admin-outline">👁️ লাইভ পেজ</a>
                 <button class="btn-admin-success" id="saveLocalBtn">💾 Save Preview</button>
-                <button class="btn-admin-primary" id="exportDataBtn">⬇️ Download data.js (For GitHub)</button>
-                <button class="btn-admin-danger" id="resetBtn">↺ Reset Default</button>
+                <button class="btn-admin-primary" id="exportDataBtn">⬇️ Download data.js</button>
+                <button class="btn-admin-warning" id="resetBtn">↺ Reset</button>
+                <button class="btn-admin-logout" id="logoutBtn">🚪 Logout</button>
             </div>
         </header>
+
+        <!-- Quick Stats Summary -->
+        <div class="admin-kpi-grid" id="adminKpiGrid">
+            <div class="kpi-card">
+                <span class="kpi-label">মোট ফিচার ও সার্ভিস</span>
+                <strong class="kpi-num" id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-card kpi-green">
+                <span class="kpi-label">১০০% ফ্রি টুলস</span>
+                <strong class="kpi-num" id="kpiFree">0</strong>
+            </div>
+            <div class="kpi-card kpi-amber">
+                <span class="kpi-label">ক্রেডিট ভিত্তিক টুলস</span>
+                <strong class="kpi-num" id="kpiPaid">0</strong>
+            </div>
+        </div>
 
         <div class="toast-msg hidden" id="toastMsg"></div>
 
         <!-- General Settings -->
         <section class="admin-card">
-            <h2>১. হেডার, ভিডিও গাইড ও ফেসবুক লিংক</h2>
+            <div class="admin-card-head">
+                <h2>১. হেডার, ভিডিও গাইড ও সোশ্যাল সেটিংস</h2>
+            </div>
             <div class="form-grid">
                 <div class="form-group">
                     <label>এক্সটেনশনের নাম</label>
@@ -90,8 +111,14 @@
         <!-- Features Manager -->
         <section class="admin-card">
             <div class="admin-card-head">
-                <h2>২. ফিচার ও সার্ভিস তালিকা ম্যানেজার</h2>
-                <button class="btn-admin-primary" id="addFeatureBtn">+ নতুন ফিচার যোগ করুন</button>
+                <div>
+                    <h2>২. ফিচার ও সার্ভিস তালিকা ম্যানেজার</h2>
+                    <p class="muted-small">যেকোনো ফিচারের তথ্য এডিট করুন, ক্যাটাগরি বদলান বা নতুন ফিচার যোগ করুন।</p>
+                </div>
+                <div class="filter-bar">
+                    <input type="text" id="searchFeatureInput" class="search-input" placeholder="🔍 ফিচার খুঁজুন...">
+                    <button class="btn-admin-primary" id="addFeatureBtn">+ নতুন ফিচার যোগ করুন</button>
+                </div>
             </div>
             <div id="adminFeaturesContainer" class="admin-feature-list"></div>
         </section>
