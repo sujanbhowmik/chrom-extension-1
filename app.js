@@ -19,6 +19,17 @@ function escapeHTML(str) {
         .replace(/"/g, "&quot;");
 }
 
+function renderVersionCluster(versionRaw, toolsRaw) {
+    const cleanVer = String(versionRaw || "v11.0").replace(/MAJOR UPGRADE/i, "").trim() || "v11.0";
+    const cleanTools = String(toolsRaw || "15+ TOOLS 100% FREE").replace(/^☆\s*/, "").trim();
+
+    return `
+        <span class="version-num" id="versionBadge">${escapeHTML(cleanVer)}</span>
+        <span class="upgrade-pill" id="upgradeBadge">☆ MAJOR UPGRADE</span>
+        <span class="free-pill" id="toolsBadge">${escapeHTML(cleanTools)}</span>
+    `;
+}
+
 function renderTickerBanner(tickerRaw) {
     const parts = String(tickerRaw || "")
         .split("•")
@@ -76,8 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = getActiveData();
 
     document.getElementById("extTitle").textContent = data.title;
-    document.getElementById("versionBadge").textContent = data.versionBadge;
-    document.getElementById("toolsBadge").textContent = data.toolsBadge;
+    document.getElementById("versionCluster").innerHTML = renderVersionCluster(data.versionBadge, data.toolsBadge);
     document.getElementById("tickerText").innerHTML = renderTickerBanner(data.ticker);
     document.getElementById("heroSummary").textContent = data.heroSummary;
     document.getElementById("heroSubnote").textContent = data.heroSubnote;
