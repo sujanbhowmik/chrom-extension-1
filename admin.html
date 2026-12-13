@@ -4,74 +4,200 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel - Indian Visa Autofill Pro</title>
+  <link id="adminFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E" />
   <style>
     body { font-family: "Segoe UI", system-ui, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 20px; }
     .hidden { display: none !important; }
-    .box { max-width: 1050px; margin: 0 auto; }
-    .login-card { max-width: 380px; margin: 80px auto; background: #fff; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .box { max-width: 1180px; margin: 0 auto; }
+    .login-card { max-width: 400px; margin: 70px auto; background: #fff; padding: 26px; border-radius: 18px; border: 1px solid #e2e8f0; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08); }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
     .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
     .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; }
     .kpi strong { display: block; font-size: 24px; color: #2563eb; margin-top: 4px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     input, select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; box-sizing: border-box; }
     button { padding: 8px 14px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 13px; }
     .btn-blue { background: #2563eb; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
     .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 8px; text-align: left; }
     th { background: #f8fafc; font-weight: 700; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .b-pending { background: #fef3c7; color: #b45309; }
     .b-approved { background: #dcfce7; color: #15803d; }
     .b-rejected { background: #fee2e2; color: #b91c1c; }
-    @media (max-width: 768px) { .kpi-row, .grid-3 { grid-template-columns: 1fr; } }
+    .b-bgd { background: #e0e7ff; color: #3730a3; }
+    .b-passport { background: #fce7f3; color: #9d174d; }
+    .favicon-preview-box { display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .favicon-preview-box img { width: 46px; height: 46px; border-radius: 10px; border: 1px solid #cbd5e1; object-fit: cover; background: #fff; }
+    .inspector-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-top: 12px; }
+    .inspector-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+    .mini-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+    .mini-kpi span { font-size: 11.5px; color: #64748b; display: block; }
+    .mini-kpi strong { font-size: 20px; color: #0f172a; }
+    .service-pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .srv-pill { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    @media (max-width: 768px) { .kpi-row, .grid-3, .grid-2, .inspector-kpis { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div id="adminLoginBox" class="login-card">
     <h2>🔐 Admin Login</h2>
-    <p style="font-size:13px;color:#64748b;">ডিফল্ট পাসওয়ার্ড: <code>admin123</code></p>
-    <input type="password" id="adminPassInput" placeholder="Admin Password" />
-    <button type="button" class="btn-blue" style="width:100%;margin-top:10px;" id="adminLoginBtn">Login</button>
+    <p style="font-size:13px;color:#64748b;margin-bottom:12px;">ডিফল্ট পাসওয়ার্ড: <code>admin123</code></p>
+    <form id="adminLoginForm">
+      <input type="password" id="adminPassInput" placeholder="Admin Password লিখুন (admin123)" required />
+      <button type="submit" class="btn-blue" style="width:100%;margin-top:10px;" id="adminLoginBtn">Login →</button>
+    </form>
     <p id="adminLoginErr" style="color:#dc2626;font-size:12px;margin-top:8px;"></p>
   </div>
 
   <div id="adminPanel" class="box hidden">
     <div class="top-bar">
       <h1>Indian Visa Autofill Pro — Admin Panel</h1>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-green" id="savePricingBtn">💾 Save Service Rates</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="index.html" class="btn-dark" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 Home</a>
+        <button type="button" class="btn-green" id="savePricingBtn">💾 Save Settings &amp; Rates</button>
         <button type="button" class="btn-red" id="adminLogoutBtn">Logout</button>
       </div>
     </div>
 
     <div class="kpi-row">
-      <div class="kpi"><span>মোট ইউজার</span><strong id="statUsers">0</strong></div>
+      <div class="kpi"><span>মোট রেজিস্টার্ড ইউজার</span><strong id="statUsers">0</strong></div>
       <div class="kpi"><span>মোট লগিন কাউন্ট</span><strong id="statLogins">0</strong></div>
       <div class="kpi"><span>মোট পেমেন্ট রিকোয়েস্ট</span><strong id="statPayments">0</strong></div>
       <div class="kpi"><span>অনুমোদিত পেমেন্ট (৳)</span><strong id="statApprovedAmt">৳0</strong></div>
     </div>
 
     <div class="card">
-      <h3>১. সার্ভিস পেমেন্ট / ক্রেডিট রেট ঠিক করুন (৳ / Credits)</h3>
+      <h3>১. এক্সটেনশন আইকন (Chrome Toolbar Icon) ও ব্রাউজার Favicon পরিবর্তন</h3>
+      <div class="grid-3" style="margin-top:12px;">
+        <div>
+          <label>🧩 Chrome Extension Icon পরিবর্তন করুন (PNG / JPG / SVG)</label>
+          <div class="favicon-preview-box">
+            <img id="extIconPreviewImg" alt="Extension Icon" />
+            <div style="flex:1;">
+              <input type="file" id="extIconFileInput" accept="image/*" />
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-blue" id="applyExtIconBtn">Change Extension Icon</button>
+                <button type="button" class="btn-amber" id="resetExtIconBtn">Reset</button>
+              </div>
+            </div>
+          </div>
+          <small style="color:#64748b;font-size:11px;">ব্রাউজার টুলবারের এক্সটেনশন আইকন ও পপআপ লোগো পরিবর্তন হবে।</small>
+        </div>
+
+        <div>
+          <label>🌐 Browser Tab Favicon পরিবর্তন করুন (PNG / SVG / ICO)</label>
+          <div class="favicon-preview-box">
+            <img id="faviconPreviewImg" alt="Favicon Preview" />
+            <div style="flex:1;">
+              <input type="file" id="faviconFileInput" accept="image/*" />
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-blue" id="applyFaviconBtn">Apply Favicon</button>
+                <button type="button" class="btn-amber" id="resetFaviconBtn">Default</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label>🔑 নতুন এডমিন পাসওয়ার্ড সেট করুন</label>
+          <input type="text" id="newAdminPassInput" placeholder="খালি রাখলে আগের পাসওয়ার্ডই থাকবে" />
+          <p style="font-size:11.5px;color:#64748b;margin-top:6px;">পাসওয়ার্ড লিখে উপরের <strong>Save Settings &amp; Rates</strong> বাটনে ক্লিক করুন।</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔍 ২. রেজিস্টার্ড ইউজার সিলেক্ট করে Passport, BGD Extract ও সার্ভিস রিপোর্ট দেখুন</h3>
+      <div class="grid-2" style="margin-top:10px;align-items:end;">
+        <div>
+          <label>রেজিস্টার্ড ইউজার সিলেক্ট করুন (Registered User ID / Email)</label>
+          <select id="userReportSelect"></select>
+        </div>
+        <div style="font-size:12.5px;color:#475569;">
+          ইউজার সিলেক্ট করলে তার আইডি থেকে মোট কয়টি <strong>Passport</strong> ও <strong>BGD File</strong> এক্সট্রাক্ট হয়েছে এবং কোন কোন সার্ভিস নিয়েছে তার পূর্ণ তালিকা নিচে দেখাবে।
+        </div>
+      </div>
+
+      <div id="selectedUserReportBox" class="inspector-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <strong id="repUserTitle" style="font-size:16px;">-</strong>
+            <div id="repUserSub" style="font-size:12px;color:#64748b;">-</div>
+          </div>
+          <div id="repUserBalanceBadge" class="badge b-approved">Balance: ৳0</div>
+        </div>
+
+        <div class="inspector-kpis">
+          <div class="mini-kpi"><span>মোট Passport Extract</span><strong id="repPassportCount" style="color:#be185d;">0</strong></div>
+          <div class="mini-kpi"><span>মোট BGD File Extract</span><strong id="repBgdCount" style="color:#3730a3;">0</strong></div>
+          <div class="mini-kpi"><span>মোট সার্ভিস গ্রহণ</span><strong id="repServiceCount" style="color:#0f766e;">0</strong></div>
+          <div class="mini-kpi"><span>মোট খরচ (Credits/৳)</span><strong id="repTotalSpent" style="color:#2563eb;">৳0</strong></div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label>গৃহীত সার্ভিসসমূহের সারাংশ (Services Taken Summary):</label>
+          <div id="repServicePills" class="service-pill-list"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>এক্সট্রাক্ট করা Passport ও BGD ফাইলসমূহের তালিকা</label>
+            <table>
+              <thead>
+                <tr>
+                  <th>ধরন</th>
+                  <th>আবেদনকারীর নাম</th>
+                  <th>Passport No</th>
+                  <th>তারিখ</th>
+                </tr>
+              </thead>
+              <tbody id="repExtractionsBody"></tbody>
+            </table>
+          </div>
+          <div>
+            <label>সার্ভিস ব্যবহারের বিস্তারিত লগ (Service History)</label>
+            <table>
+              <thead>
+                <tr>
+                  <th>সার্ভিসের নাম</th>
+                  <th>বিবরণ</th>
+                  <th>চার্জ</th>
+                  <th>সময়</th>
+                </tr>
+              </thead>
+              <tbody id="repServicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>৩. সার্ভিস পেমেন্ট / ক্রেডিট রেট ঠিক করুন (৳ / Credits)</h3>
       <div class="grid-3" id="pricingInputsGrid" style="margin-top:10px;"></div>
     </div>
 
     <div class="card">
-      <h3>২. ইউজার লগিন ও ব্যালেন্স তালিকা</h3>
+      <h3>৪. সকল রেজিস্টার্ড ইউজার তালিকা (ক্লিক করে রিপোর্ট দেখুন)</h3>
       <table style="margin-top:10px;">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Agency</th>
-            <th>Login Count</th>
-            <th>Last Login</th>
+            <th>User ID &amp; Name</th>
+            <th>Email / Login Type</th>
+            <th>WhatsApp</th>
+            <th>Passport</th>
+            <th>BGD</th>
+            <th>Services</th>
             <th>Balance (৳)</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody id="usersTableBody"></tbody>
@@ -79,7 +205,7 @@
     </div>
 
     <div class="card">
-      <h3>৩. পেমেন্টসমূহ ও পেমেন্টের মাধ্যম (bKash / Nagad / Rocket / Bank)</h3>
+      <h3>৫. পেমেন্টসমূহ ও পেমেন্টের মাধ্যম (bKash / Nagad / Rocket / Bank)</h3>
       <table style="margin-top:10px;">
         <thead>
           <tr>

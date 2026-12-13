@@ -1,358 +1,93 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Indian Visa Autofill Pro</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #eef2f9;
-            --card: #ffffff;
-            --soft: #f8fafc;
-            --text: #0f172a;
-            --muted: #475569;
-            --line: #dbe3ef;
-            --blue: #2563eb;
-            --indigo: #4f46e5;
-            --green: #16a34a;
-            --amber: #d97706;
-            --red: #ef4444;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Visa Autofill Pro — Extension Portal & Admin</title>
+  <link id="hubFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E" />
+  <style>
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .hub-card {
+      max-width: 580px;
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    p { font-size: 14px; color: #475569; line-height: 1.5; margin: 0 0 18px; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    a.nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-ext { background: #2563eb; color: #ffffff; }
+    .btn-adm { background: #0f172a; color: #ffffff; }
+    .steps {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .steps ol { margin: 8px 0 0 18px; padding: 0; }
+    .steps li { margin-bottom: 5px; }
+    @media (max-width: 520px) { .btn-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="hub-card">
+    <span class="badge">v11.4.0 • Chrome Extension &amp; Web Portal</span>
+    <h1>Indian Visa Autofill Pro</h1>
+    <p>IVAC, e-Arrival, Air Suvidha, Travel Tax ও Port Tax অটোফিল এক্সটেনশন এবং এডমিন ম্যানেজমেন্ট প্যানেল।</p>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    <div class="btn-grid">
+      <a href="./popup.html" class="nav-btn btn-ext">🚀 Open Extension UI</a>
+      <a href="./admin.html" class="nav-btn btn-adm">⚙️ Open Admin Panel</a>
+    </div>
 
-        body {
-            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
-            background-image:
-                linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
-            background-size: 28px 28px;
-            color: var(--text);
-            line-height: 1.65;
-            min-height: 100vh;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* Login Screen */
-        .login-overlay {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-        }
-
-        .login-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 2.25rem 1.85rem;
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            box-shadow: 0 22px 48px -16px rgba(15, 23, 42, 0.16);
-        }
-
-        .login-icon {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 0.85rem;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--blue), var(--indigo));
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .login-kicker {
-            display: inline-block;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            color: var(--blue);
-            background: #eff6ff;
-            padding: 0.22rem 0.7rem;
-            border-radius: 999px;
-            margin-bottom: 0.5rem;
-        }
-
-        .login-card h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .login-card p {
-            font-size: 0.92rem;
-            color: var(--muted);
-            margin-bottom: 1.2rem;
-        }
-
-        .login-card input {
-            width: 100%;
-            padding: 0.78rem 1rem;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: inherit;
-            margin-bottom: 0.9rem;
-        }
-
-        .login-card input:focus {
-            outline: none;
-            border-color: var(--blue);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-        }
-
-        .error-msg {
-            color: #dc2626 !important;
-            font-weight: 700;
-            margin-top: 0.65rem;
-            margin-bottom: 0 !important;
-        }
-
-        .back-home {
-            display: inline-block;
-            margin-top: 1.1rem;
-            color: var(--blue);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-        }
-
-        /* Dashboard Container */
-        .admin-container {
-            max-width: 1060px;
-            margin: 0 auto;
-            padding: 1.5rem 1.1rem 4rem;
-        }
-
-        .admin-topbar {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #ffffff;
-            border-radius: 22px;
-            padding: 1.4rem 1.6rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.35rem;
-            box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.35);
-        }
-
-        .topbar-tags {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.4rem;
-            flex-wrap: wrap;
-        }
-
-        .live-badge {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            background: rgba(34, 197, 94, 0.22);
-            color: #86efac;
-            padding: 0.2rem 0.65rem;
-            border-radius: 999px;
-        }
-
-        .repo-badge {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: #93c5fd;
-            background: rgba(59, 130, 246, 0.2);
-            padding: 0.2rem 0.65rem;
-            border-radius: 999px;
-        }
-
-        .admin-topbar h1 {
-            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
-            font-size: 1.35rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .admin-topbar p {
-            font-size: 0.88rem;
-            color: #cbd5e1;
-        }
-
-        .admin-actions {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        button,
-        .btn-link {
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 11px;
-            padding: 0.6rem 0.98rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.35rem;
-            transition: all 0.16s ease;
-        }
-
-        .full-w {
-            width: 100%;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--blue), var(--indigo));
-            color: #ffffff;
-        }
-
-        .btn-primary:hover {
-            filter: brightness(1.08);
-        }
-
-        .btn-success {
-            background: var(--green);
-            color: #ffffff;
-        }
-
-        .btn-success:hover {
-            background: #15803d;
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-warning {
-            background: #f59e0b;
-            color: #ffffff;
-        }
-
-        .btn-warning:hover {
-            background: #d97706;
-        }
-
-        .btn-logout {
-            background: var(--red);
-            color: #ffffff;
-        }
-
-        .btn-logout:hover {
-            background: #dc2626;
-        }
-
-        .btn-danger {
-            background: #fee2e2;
-            color: #b91c1c;
-            padding: 0.42rem 0.78rem;
-            font-size: 0.82rem;
-        }
-
-        .btn-mini {
-            background: #ffffff;
-            color: var(--text);
-            border: 1px solid #cbd5e1;
-            padding: 0.4rem 0.72rem;
-            font-size: 0.8rem;
-        }
-
-        .btn-mini:hover {
-            background: #f1f5f9;
-        }
-
-        /* KPI Grid */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin-bottom: 1.3rem;
-        }
-
-        .kpi-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 1.1rem 1.25rem;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-        }
-
-        .kpi-label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--muted);
-        }
-
-        .kpi-num {
-            display: block;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--blue);
-            margin: 0.15rem 0;
-        }
-
-        .kpi-green .kpi-num {
-            color: var(--green);
-        }
-
-        .kpi-amber .kpi-num {
-            color: var(--amber);
-        }
-
-        .kpi-sub {
-            font-size: 0.78rem;
-            color: #64748b;
-        }
-
-        .toast-msg {
-            background: #dcfce7;
-            color: #166534;
-            border: 1px solid #86efac;
-            padding: 0.88rem 1.15rem;
-            border-radius: 14px;
-            font-weight: 600;
-            margin-bottom: 1.25rem;
-        }
-
-        /* Admin Section Cards */
-        .admin-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            padding: 1.6rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-        }
-
-        .step-pill {
-            display: inline-block;
-            font-family:
+    <div class="steps">
+      <strong>GitHub Pages ও Chrome Extension সেটআপ:</strong>
+      <ol>
+        <li>GitHub Repository → <strong>Settings → Pages → Build and deployment</strong> থেকে Branch: <code>main</code> এবং Folder: <code>/ (root)</code> সিলেক্ট করে Save দিন।</li>
+        <li>Chrome ব্রাউজারে ব্যবহার করতে <code>chrome://extensions</code> ওপেন করে <strong>Developer mode</strong> অন করুন এবং <strong>Load unpacked</strong> দিয়ে ফোল্ডারটি সিলেক্ট করুন।</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

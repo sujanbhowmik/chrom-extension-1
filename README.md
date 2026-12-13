@@ -1,16 +1,14 @@
-# Chrome Extension Landing & Update Page
+# Indian Visa Autofill Pro (v11.4.0)
 
-এই রিপোজিটরিতে গুগল ক্রোম এক্সটেনশনের পরিচিতি, ব্যবহারবিধি এবং আপডেট নোট দেখানোর জন্য একটি স্ট্যাটিক ওয়েবসাইট রয়েছে।
+Chrome Extension & Web Admin Panel for IVAC, e-Arrival, Air Suvidha, Travel Tax, and Port Tax autofill.
 
-## ফাইল কাঠামো
+## GitHub Pages Setup
+1. Upload all files from this repository root (`index.html`, `manifest.json`, `popup.html`, `admin.html`, `popup.js`, `admin.js`, `popup.css`, `background.js`, `content.js`, `.nojekyll`) directly into the root of your GitHub repository.
+2. Go to **Repository Settings → Pages → Build and deployment**.
+3. Under **Source**, choose **Deploy from a branch**, select branch `main` and folder `/ (root)`, then click **Save**.
+4. Your live portal will be accessible at `https://<username>.github.io/<repo-name>/`.
 
-- `index.html` — মূল পরিচিতি ও আপডেট পাতা
-- `styles.css` — পেজের ডিজাইন ও রেসপনসিভ স্টাইল
-- `script.js` — কনফিগারেশন ও কুয়েরি প্যারামিটার হ্যান্ডলিং (`?reason=install` বা `?reason=update`)
-
-## GitHub Pages-এ প্রকাশের নিয়ম
-
-1. এই ফাইলগুলো GitHub রিপোজিটরির `main` ব্রাঞ্চে আপলোড করুন।
-2. রিপোজিটরির **Settings > Pages** মেনুতে যান।
-3. **Branch** হিসেবে `main` এবং ফোল্ডার হিসেবে `/ (root)` নির্বাচন করে **Save** করুন।
-4. প্রকাশের পর `https://<username>.github.io/<repo-name>/` লিংকে পেজটি দেখা যাবে।
+## Chrome Extension Installation
+1. Open `chrome://extensions` in Google Chrome.
+2. Enable **Developer mode** (top right).
+3. Click **Load unpacked** and select this folder.
