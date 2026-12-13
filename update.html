@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extension Updated — Indian Visa Autofill Pro</title>
+  <link id="updateFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #eef2ff 0%, #f8fafc 45%, #ecfdf5 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .update-container {
+      max-width: 760px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09);
+      overflow: hidden;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
+      color: #ffffff;
+      padding: 32px 32px 28px;
+      position: relative;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-pill img {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 3px;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .brand-pill h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand-pill span {
+      font-size: 12px;
+      color: #bfdbfe;
+      display: block;
+    }
+    .ver-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+    .hero-banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .hero-banner p {
+      font-size: 14.5px;
+      color: #dbeafe;
+      line-height: 1.55;
+      max-width: 620px;
+    }
+    .profile-sync-bar {
+      margin-top: 18px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .sync-status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+    }
+    .body-content {
+      padding: 26px 32px 30px;
+    }
+    .section-heading {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .feat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .feat-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    .feat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .ic-blue { background: #dbeafe; }
+    .ic-green { background: #dcfce7; }
+    .ic-purple { background: #f3e8ff; }
+    .ic-amber { background: #fef3c7; }
+    .feat-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    .feat-card p {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .custom-note-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+    .custom-note-box strong {
+      display: block;
+      font-size: 13.5px;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+    .custom-note-box p {
+      font-size: 13px;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+    .wa-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .wa-card-text strong {
+      display: block;
+      font-size: 14px;
+      color: #065f46;
+    }
+    .wa-card-text span {
+      font-size: 12.5px;
+      color: #047857;
+    }
+    .wa-form-inline {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wa-form-inline input {
+      padding: 8px 11px;
+      border: 1px solid #34d399;
+      border-radius: 9px;
+      font-size: 13px;
+      background: #ffffff;
+      min-width: 195px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-green { background: #16a34a; color: #ffffff; }
+    .btn-dark { background: #0f172a; color: #ffffff; }
+    .btn-light { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .auto-open-toggle {
+      font-size: 12.5px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-banner, .body-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="update-container">
+    <div class="hero-banner">
+      <div class="hero-top">
+        <div class="brand-pill">
+          <img id="updBrandLogo" alt="Logo" />
+          <div>
+            <h2>Indian Visa Autofill Pro</h2>
+            <span>IVAC • e-Arrival • Air Suvidha • Travel &amp; Port Tax</span>
+          </div>
+        </div>
+        <span id="updVersionBadge" class="ver-badge">🎉 Version 11.5.0 Installed</span>
+      </div>
+
+      <h1 id="updHeadline">এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!</h1>
+      <p id="updSubheadline">আপনার Chrome প্রোফাইলের সাথে এক্সটেনশনটি স্বয়ংক্রিয়ভাবে যুক্ত হয়েছে। নিচের নতুন ফিচার ও আপডেট নোট দেখে সরাসরি কাজ শুরু করুন।</p>
+
+      <div class="profile-sync-bar">
+        <div>
+          <span class="sync-status-dot"></span>
+          <strong id="chromeProfileStatus">Chrome Profile সংযুক্ত হচ্ছে...</strong>
+        </div>
+        <span id="extIdLabel" style="font-size:11.5px;color:#cbd5e1;"></span>
+      </div>
+    </div>
+
+    <div class="body-content">
+      <div class="custom-note-box">
+        <strong>📢 সর্বশেষ রিলিজ নোট (Release Announcement):</strong>
+        <p id="updAnnouncementText">নতুন ভার্সনে যুক্ত হয়েছে Chrome প্রোফাইল লগিন করার সাথে সাথে অটোমেটিক আপডেট পেইজ ওপেন, ১-ক্লিক Gmail অটো-রেজিস্টার/লগিন, এডমিন প্যানেল থেকে টুলবার আইকন পরিবর্তন এবং ইউজার-ভিত্তিক Passport ও BGD এক্সট্রাক্ট রিপোর্ট।</p>
+      </div>
+
+      <div class="section-heading">নতুন ভার্সনের প্রধান সুবিধাসমূহ</div>
+      <div class="feature-grid">
+        <div class="feat-card">
+          <div class="feat-icon ic-blue">📧</div>
+          <h3>Gmail Auto-Register &amp; Login</h3>
+          <p>Chrome প্রোফাইলে লগিন করা Gmail দিয়ে স্বয়ংক্রিয়ভাবে নতুন অ্যাকাউন্ট তৈরি ও লগিন সম্পন্ন হয়।</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon ic-green">⚡</div>
+          <h3>Fast BGD &amp; Passport Autofill</h3>
+          <p>BGD PDF এবং Passport (50% OFF) থেকে তথ্য এক্সট্রাক্ট করে এক ক্লিকেই IVAC ফর্ম পূরণ করুন।</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon ic-purple">◫</div>
+          <h3>Side Panel, Export &amp; Import</h3>
+          <p>ব্রাউজারের Side Panel-এ এক্সটেনশন পিন করে রাখুন এবং JSON ফাইল দিয়ে প্রোফাইল ব্যাকআপ ও রিস্টোর করুন।</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon ic-amber">🛡️</div>
+          <h3>Captcha, Popup &amp; Additional Portals</h3>
+          <p>Cover Letter, NOC, Undertaking, E-Arrival, Air Suvidha, Travel Tax ও Port Tax সাপোর্ট।</p>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-card-text">
+          <strong>📲 WhatsApp অটোমেটিক ভার্সন আপডেট অ্যালার্ট</strong>
+          <span id="updWaCurrent">পরবর্তী নতুন ভার্সন এলে হোয়াটসঅ্যাপে অটোমেটিক নোটিফিকেশন ও লিংক পান।</span>
+        </div>
+        <form id="updWaForm" class="wa-form-inline">
+          <input type="tel" id="updWaInput" placeholder="+8801XXXXXXXXX" required />
+          <button type="submit" class="btn btn-green">Save WhatsApp</button>
+        </form>
+      </div>
+
+      <div class="cta-row">
+        <div class="cta-buttons">
+          <a href="popup.html" class="btn btn-primary">🚀 Open Extension Panel</a>
+          <a href="admin.html" class="btn btn-dark">⚙️ Admin Panel</a>
+          <button type="button" id="closeUpdateTabBtn" class="btn btn-light">Close Tab</button>
+        </div>
+        <label class="auto-open-toggle">
+          <input type="checkbox" id="chkAutoOpenOnLogin" checked />
+          Chrome প্রোফাইল লগিনে এই পেইজ অটো-ওপেন রাখুন
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script src="update.js"></script>
+</body>
+</html>

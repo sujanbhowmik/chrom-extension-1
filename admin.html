@@ -17,8 +17,8 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
-    input, select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; box-sizing: border-box; }
-    button { padding: 8px 14px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; box-sizing: border-box; font-family: inherit; }
+    button, a.btn-link { padding: 8px 14px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .btn-blue { background: #2563eb; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-amber { background: #d97706; color: #fff; }
@@ -61,7 +61,8 @@
     <div class="top-bar">
       <h1>Indian Visa Autofill Pro — Admin Panel</h1>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="index.html" class="btn-dark" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 Home</a>
+        <a href="index.html" class="btn-link btn-dark">🏠 Home</a>
+        <a href="update.html" target="_blank" class="btn-link btn-blue">✨ Preview update.html</a>
         <button type="button" class="btn-green" id="savePricingBtn">💾 Save Settings &amp; Rates</button>
         <button type="button" class="btn-red" id="adminLogoutBtn">Logout</button>
       </div>
@@ -115,7 +116,25 @@
     </div>
 
     <div class="card">
-      <h3>🔍 ২. রেজিস্টার্ড ইউজার সিলেক্ট করে Passport, BGD Extract ও সার্ভিস রিপোর্ট দেখুন</h3>
+      <h3>✨ ২. অটোমেটিক আপডেট পেইজ (`update.html`) কনফিগারেশন</h3>
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label>আপডেট পেইজ শিরোনাম (Update Headline)</label>
+          <input type="text" id="cfgUpdateHeadline" placeholder="এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!" />
+          <label style="margin-top:10px;display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="cfgAutoOpenUpdate" style="width:auto;" checked />
+            Chrome প্রোফাইলে লগিন বা স্টার্টআপ হলে স্বয়ংক্রিয়ভাবে নতুন ট্যাবে <code>update.html</code> ওপেন করুন
+          </label>
+        </div>
+        <div>
+          <label>রিলিজ অ্যানাউন্সমেন্ট নোট (Update Announcement)</label>
+          <textarea id="cfgUpdateNotes" rows="3" placeholder="নতুন ভার্সনের বিস্তারিত বিবরণ লিখুন..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔍 ৩. রেজিস্টার্ড ইউজার সিলেক্ট করে Passport, BGD Extract ও সার্ভিস রিপোর্ট দেখুন</h3>
       <div class="grid-2" style="margin-top:10px;align-items:end;">
         <div>
           <label>রেজিস্টার্ড ইউজার সিলেক্ট করুন (Registered User ID / Email)</label>
@@ -181,12 +200,12 @@
     </div>
 
     <div class="card">
-      <h3>৩. সার্ভিস পেমেন্ট / ক্রেডিট রেট ঠিক করুন (৳ / Credits)</h3>
+      <h3>৪. সার্ভিস পেমেন্ট / ক্রেডিট রেট ঠিক করুন (৳ / Credits)</h3>
       <div class="grid-3" id="pricingInputsGrid" style="margin-top:10px;"></div>
     </div>
 
     <div class="card">
-      <h3>৪. সকল রেজিস্টার্ড ইউজার তালিকা (ক্লিক করে রিপোর্ট দেখুন)</h3>
+      <h3>৫. সকল রেজিস্টার্ড ইউজার তালিকা (ক্লিক করে রিপোর্ট দেখুন)</h3>
       <table style="margin-top:10px;">
         <thead>
           <tr>
@@ -205,7 +224,7 @@
     </div>
 
     <div class="card">
-      <h3>৫. পেমেন্টসমূহ ও পেমেন্টের মাধ্যম (bKash / Nagad / Rocket / Bank)</h3>
+      <h3>৬. পেমেন্টসমূহ ও পেমেন্টের মাধ্যম (bKash / Nagad / Rocket / Bank)</h3>
       <table style="margin-top:10px;">
         <thead>
           <tr>

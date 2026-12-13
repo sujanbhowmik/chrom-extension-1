@@ -18,7 +18,7 @@
       padding: 20px;
     }
     .hub-card {
-      max-width: 580px;
+      max-width: 600px;
       width: 100%;
       background: #ffffff;
       color: #0f172a;
@@ -40,22 +40,24 @@
     p { font-size: 14px; color: #475569; line-height: 1.5; margin: 0 0 18px; }
     .btn-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       margin-bottom: 18px;
     }
     a.nav-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       text-decoration: none;
-      padding: 13px 16px;
+      padding: 12px 12px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
+      text-align: center;
     }
     .btn-ext { background: #2563eb; color: #ffffff; }
+    .btn-upd { background: #10b981; color: #ffffff; }
     .btn-adm { background: #0f172a; color: #ffffff; }
     .steps {
       background: #f8fafc;
@@ -67,18 +69,19 @@
     }
     .steps ol { margin: 8px 0 0 18px; padding: 0; }
     .steps li { margin-bottom: 5px; }
-    @media (max-width: 520px) { .btn-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .btn-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="hub-card">
-    <span class="badge">v11.4.0 • Chrome Extension &amp; Web Portal</span>
+    <span class="badge">v11.5.0 • Chrome Extension &amp; Web Portal</span>
     <h1>Indian Visa Autofill Pro</h1>
-    <p>IVAC, e-Arrival, Air Suvidha, Travel Tax ও Port Tax অটোফিল এক্সটেনশন এবং এডমিন ম্যানেজমেন্ট প্যানেল।</p>
+    <p>IVAC, e-Arrival, Air Suvidha, Travel Tax ও Port Tax অটোফিল এক্সটেনশন, অটোমেটিক আপডেট পেইজ এবং এডমিন ম্যানেজমেন্ট প্যানেল।</p>
 
     <div class="btn-grid">
-      <a href="./popup.html" class="nav-btn btn-ext">🚀 Open Extension UI</a>
-      <a href="./admin.html" class="nav-btn btn-adm">⚙️ Open Admin Panel</a>
+      <a href="./popup.html" class="nav-btn btn-ext">🚀 Extension UI</a>
+      <a href="./update.html" class="nav-btn btn-upd">✨ Update Page</a>
+      <a href="./admin.html" class="nav-btn btn-adm">⚙️ Admin Panel</a>
     </div>
 
     <div class="steps">

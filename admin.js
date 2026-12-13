@@ -56,6 +56,9 @@ async function loadDb() {
         adminPassword: "admin123",
         faviconDataUrl: DEFAULT_FAVICON,
         extensionIconDataUrl: "",
+        autoOpenUpdatePage: true,
+        updateHeadline: "এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!",
+        updateNotes: "নতুন ভার্সনে যুক্ত হয়েছে Chrome প্রোফাইল লগিন করার সাথে সাথে অটোমেটিক আপডেট পেইজ ওপেন, ১-ক্লিক Gmail অটো-রেজিস্টার/লগিন, এডমিন প্যানেল থেকে টুলবার আইকন পরিবর্তন এবং ইউজার-ভিত্তিক Passport ও BGD এক্সট্রাক্ট রিপোর্ট।",
         servicePrices: {}
       },
       payments: [],
@@ -252,6 +255,13 @@ function renderDashboard() {
   document.getElementById("statPayments").textContent = payments.length;
   document.getElementById("statApprovedAmt").textContent = `৳${approvedAmt}`;
 
+  document.getElementById("cfgUpdateHeadline").value =
+    db.adminConfig.updateHeadline || "এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!";
+  document.getElementById("cfgUpdateNotes").value =
+    db.adminConfig.updateNotes || "";
+  document.getElementById("cfgAutoOpenUpdate").checked =
+    db.adminConfig.autoOpenUpdatePage !== false;
+
   renderSelectedUserReport();
   renderPricingInputs();
 
@@ -431,6 +441,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     db.adminConfig.servicePrices = updated;
 
+    db.adminConfig.updateHeadline = document.getElementById("cfgUpdateHeadline").value.trim();
+    db.adminConfig.updateNotes = document.getElementById("cfgUpdateNotes").value.trim();
+    db.adminConfig.autoOpenUpdatePage = document.getElementById("cfgAutoOpenUpdate").checked;
+
     const newPass = document.getElementById("newAdminPassInput").value.trim();
     if (newPass) {
       db.adminConfig.adminPassword = newPass;
@@ -438,6 +452,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     await saveDb();
-    alert("✅ সার্ভিস রেট ও সেটিংস সেভ হয়েছে!");
+    alert("✅ সার্ভিস রেট, আপডেট পেইজ ও সেটিংস সেভ হয়েছে!");
   });
 });

@@ -21,6 +21,9 @@ const DEFAULT_DB = {
     adminPassword: "admin123",
     faviconDataUrl: DEFAULT_FAVICON,
     extensionIconDataUrl: "",
+    autoOpenUpdatePage: true,
+    updateHeadline: "এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!",
+    updateNotes: "নতুন ভার্সনে যুক্ত হয়েছে Chrome প্রোফাইল লগিন করার সাথে সাথে অটোমেটিক আপডেট পেইজ ওপেন, ১-ক্লিক Gmail অটো-রেজিস্টার/লগিন, এডমিন প্যানেল থেকে টুলবার আইকন পরিবর্তন এবং ইউজার-ভিত্তিক Passport ও BGD এক্সট্রাক্ট রিপোর্ট।",
     servicePrices: {
       bgdExtract: 2,
       passportExtract50: 2,
@@ -66,6 +69,71 @@ const DEFAULT_DB = {
   serviceUsageLogs: [],
   activityLogs: []
 };
+
+async function openUpdatePageInNewTab(forceOpen = false) {
+  try {
+    const res = await chrome.storage.local.get(["ivap_db", "ivap_last_opened_profile_email"]);
+    const db = res.ivap_db || DEFAULT_DB;
+    if (!forceOpen && db.adminConfig && db.adminConfig.autoOpenUpdatePage === false) {
+      return;
+    }
+
+    const updateUrl = chrome.runtime.getURL("update.html");
+    const existingTabs = await chrome.tabs.query({ url: updateUrl });
+    if (existingTabs && existingTabs.length > 0) {
+      await chrome.tabs.update(existingTabs[0].id, { active: true });
+      return;
+    }
+
+    await chrome.tabs.create({ url: updateUrl, active: true });
+  } catch (err) {
+    console.warn("Could not open update.html:", err);
+  }
+}
+
+async function autoSyncChromeProfileAndNotify(triggerReason = "startup") {
+  if (!chrome.identity || !chrome.identity.getProfileUserInfo) return;
+
+  chrome.identity.getProfileUserInfo({ accountStatus: "ANY" }, async (info) => {
+    const email = (info?.email || "").trim().toLowerCase();
+    if (!email) return;
+
+    const res = await chrome.storage.local.get(["ivap_db", "ivap_last_opened_profile_email"]);
+    const db = res.ivap_db || JSON.parse(JSON.stringify(DEFAULT_DB));
+    if (!Array.isArray(db.users)) db.users = [];
+
+    let user = db.users.find((u) => u.email.toLowerCase() === email);
+    if (!user) {
+      user = {
+        id: "usr_gmail_" + Date.now(),
+        name: email.split("@")[0],
+        email,
+        whatsapp: "",
+        waOptIn: true,
+        password: "",
+        agency: "Raindrop Tours and Travels",
+        authProvider: "gmail",
+        balance: 0,
+        loginCount: 1,
+        lastLogin: new Date().toISOString()
+      };
+      db.users.push(user);
+    } else {
+      user.loginCount = Number(user.loginCount || 0) + 1;
+      user.lastLogin = new Date().toISOString();
+    }
+
+    db.sessionUserId = user.id;
+    await chrome.storage.local.set({
+      ivap_db: db,
+      ivap_last_opened_profile_email: email
+    });
+
+    if (triggerReason === "signin_changed" || res.ivap_last_opened_profile_email !== email) {
+      await openUpdatePageInNewTab(false);
+    }
+  });
+}
 
 async function applyToolbarExtensionIcon(dataUrl) {
   if (!chrome.action || !chrome.action.setIcon) return;
@@ -114,17 +182,35 @@ async function syncToolbarIconFromStorage() {
   await applyToolbarExtensionIcon(customExtIcon);
 }
 
-chrome.runtime.onInstalled.addListener(async () => {
+// 1. Automatically open update.html when extension is installed or updated
+chrome.runtime.onInstalled.addListener(async (details) => {
   const existing = await chrome.storage.local.get(["ivap_db"]);
   if (!existing.ivap_db) {
     await chrome.storage.local.set({ ivap_db: DEFAULT_DB });
   }
   await syncToolbarIconFromStorage();
+  await autoSyncChromeProfileAndNotify("installed");
+  if (details.reason === "install" || details.reason === "update") {
+    await openUpdatePageInNewTab(false);
+  }
 });
 
+// 2. Automatically open update.html when Chrome profile starts up
 chrome.runtime.onStartup.addListener(async () => {
   await syncToolbarIconFromStorage();
+  await autoSyncChromeProfileAndNotify("startup");
+  await openUpdatePageInNewTab(false);
 });
+
+// 3. Automatically open update.html immediately when user signs into Chrome Profile
+if (chrome.identity && chrome.identity.onSignInChanged) {
+  chrome.identity.onSignInChanged.addListener(async (account, signedIn) => {
+    if (signedIn) {
+      await autoSyncChromeProfileAndNotify("signin_changed");
+      await openUpdatePageInNewTab(false);
+    }
+  });
+}
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && changes.ivap_db) {
@@ -134,6 +220,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type === "OPEN_UPDATE_PAGE") {
+    openUpdatePageInNewTab(true).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+
   if (msg?.type === "UPDATE_EXTENSION_ICON") {
     applyToolbarExtensionIcon(msg.iconDataUrl || "")
       .then(() => sendResponse({ ok: true }))

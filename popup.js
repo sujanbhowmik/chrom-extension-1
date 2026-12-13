@@ -59,6 +59,7 @@ async function getDb() {
         adminPassword: "admin123",
         faviconDataUrl: DEFAULT_FAVICON,
         extensionIconDataUrl: "",
+        autoOpenUpdatePage: true,
         servicePrices: {
           bgdExtract: 2,
           passportExtract50: 2,
