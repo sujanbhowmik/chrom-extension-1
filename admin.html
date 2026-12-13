@@ -4,22 +4,535 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Indian Visa Autofill Pro</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='22' font-weight='800'%3EADM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef2f9;
+            --card: #ffffff;
+            --soft: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --line: #dbe3ef;
+            --blue: #2563eb;
+            --indigo: #4f46e5;
+            --green: #16a34a;
+            --amber: #d97706;
+            --red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: #eef2f9;
+            background-image:
+                linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: #0f172a;
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Login Screen */
+        .login-overlay {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid #dbe3ef;
+            border-radius: 24px;
+            padding: 2.25rem 1.85rem;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 22px 48px -16px rgba(15, 23, 42, 0.16);
+        }
+
+        .login-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 0.85rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .login-kicker {
+            display: inline-block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 0.22rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .login-card p {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-bottom: 1.2rem;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 0.78rem 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-bottom: 0.9rem;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .error-msg {
+            color: #dc2626 !important;
+            font-weight: 700;
+            margin-top: 0.65rem;
+            margin-bottom: 0 !important;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 1.1rem;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        /* Dashboard Container */
+        .admin-container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 1.5rem 1.1rem 4rem;
+        }
+
+        .admin-topbar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.35rem;
+            box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.35);
+        }
+
+        .topbar-tags {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .live-badge {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            background: rgba(34, 197, 94, 0.22);
+            color: #86efac;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .repo-badge {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.2);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .admin-topbar h1 {
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 0.2rem;
+            color: #ffffff;
+        }
+
+        .admin-topbar p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        button,
+        .btn-link {
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 11px;
+            padding: 0.6rem 0.98rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: all 0.16s ease;
+        }
+
+        .full-w {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-success {
+            background: #16a34a;
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.82rem;
+        }
+
+        .btn-mini {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 0.72rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-mini:hover {
+            background: #f1f5f9;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #dbe3ef;
+            border-radius: 18px;
+            padding: 1.1rem 1.25rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .kpi-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .kpi-num {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin: 0.15rem 0;
+        }
+
+        .kpi-green .kpi-num {
+            color: #16a34a;
+        }
+
+        .kpi-amber .kpi-num {
+            color: #d97706;
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .toast-msg {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 0.88rem 1.15rem;
+            border-radius: 14px;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Admin Section Cards */
+        .admin-card {
+            background: #ffffff;
+            border: 1px solid #dbe3ef;
+            border-radius: 22px;
+            padding: 1.6rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .step-pill {
+            display: inline-block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 0.18rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.35rem;
+        }
+
+        .admin-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+            color: #0f172a;
+        }
+
+        .muted-small {
+            font-size: 0.86rem;
+            color: #475569;
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select,
+        .search-input {
+            padding: 0.58rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .search-input {
+            min-width: 195px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .form-group.full-col {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.66rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.93rem;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            border: 1px solid #dbe3ef;
+            border-radius: 16px;
+            padding: 1.15rem 1.25rem;
+        }
+
+        .feature-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .cat-pill {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .feature-controls {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .feature-body {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .feature-item.collapsed .feature-body {
+            display: none;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<body class="admin-body">
+<body>
 
     <!-- Login Screen -->
     <div class="login-overlay" id="loginBox">
         <div class="login-card">
-            <div class="login-icon-badge">🔐</div>
-            <h2>Admin Control Panel</h2>
-            <p>কন্টেন্ট এডিট ও আপডেট করতে পাসওয়ার্ড দিন (ডিফল্ট: <code>admin123</code>)</p>
+            <div class="login-icon">🛡️</div>
+            <span class="login-kicker">WORKSPACE AUTHENTICATION</span>
+            <h2>Smart Admin Studio</h2>
+            <p>কন্টেন্ট এডিট ও নতুন <code>data.js</code> ডাউনলোড করতে পাসওয়ার্ড দিন (ডিফল্ট: <code>admin123</code>)</p>
             <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড লিখুন...">
-            <button class="btn-admin-primary full-w" id="loginBtn">লগইন করুন →</button>
+            <button type="button" class="btn-primary full-w" id="loginBtn">ড্যাশবোর্ডে প্রবেশ করুন →</button>
             <p class="error-msg" id="loginError"></p>
             <a href="index.html" class="back-home">← মূল পরিচিতি পাতায় ফিরে যান</a>
         </div>
@@ -28,33 +541,39 @@
     <!-- Admin Dashboard -->
     <div class="admin-container hidden" id="adminDashboard">
         <header class="admin-topbar">
-            <div class="admin-brand-info">
-                <span class="admin-badge-pill">ADMIN DASHBOARD</span>
-                <h1>Indian Visa Autofill Pro — কন্টেন্ট ম্যানেজার</h1>
-                <p>পরিবর্তন শেষে <strong>Save Preview</strong> দিন অথবা GitHub-এ আপলোডের জন্য <strong>Download data.js</strong> করুন।</p>
+            <div>
+                <div class="topbar-tags">
+                    <span class="live-badge">● LIVE STUDIO</span>
+                    <span class="repo-badge">chrom-extension-1</span>
+                </div>
+                <h1>Indian Visa Autofill Pro — কন্টেন্ট কন্ট্রোলার</h1>
+                <p>এডিট করে <strong>Save Preview</strong> দেখুন, এবং স্থায়ীভাবে প্রকাশ করতে <strong>Download data.js</strong> দিয়ে GitHub-এ আপলোড করুন।</p>
             </div>
             <div class="admin-actions">
-                <a href="index.html" target="_blank" class="btn-admin-outline">👁️ লাইভ পেজ</a>
-                <button class="btn-admin-success" id="saveLocalBtn">💾 Save Preview</button>
-                <button class="btn-admin-primary" id="exportDataBtn">⬇️ Download data.js</button>
-                <button class="btn-admin-warning" id="resetBtn">↺ Reset</button>
-                <button class="btn-admin-logout" id="logoutBtn">🚪 Logout</button>
+                <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-link btn-outline">👁️ Live Page</a>
+                <button type="button" class="btn-success" id="saveLocalBtn">💾 Save Preview</button>
+                <button type="button" class="btn-primary" id="exportDataBtn">⬇️ Download data.js</button>
+                <button type="button" class="btn-warning" id="resetBtn">↺ Reset</button>
+                <button type="button" class="btn-logout" id="logoutBtn">🚪 Logout</button>
             </div>
         </header>
 
-        <!-- Quick Stats Summary -->
-        <div class="admin-kpi-grid" id="adminKpiGrid">
+        <!-- Quick KPI Summary -->
+        <div class="kpi-grid">
             <div class="kpi-card">
                 <span class="kpi-label">মোট ফিচার ও সার্ভিস</span>
                 <strong class="kpi-num" id="kpiTotal">0</strong>
+                <span class="kpi-sub">সব সেকশন মিলিয়ে</span>
             </div>
             <div class="kpi-card kpi-green">
                 <span class="kpi-label">১০০% ফ্রি টুলস</span>
                 <strong class="kpi-num" id="kpiFree">0</strong>
+                <span class="kpi-sub">0 Credits / Free</span>
             </div>
             <div class="kpi-card kpi-amber">
                 <span class="kpi-label">ক্রেডিট ভিত্তিক টুলস</span>
                 <strong class="kpi-num" id="kpiPaid">0</strong>
+                <span class="kpi-sub">Credit / Paid Badges</span>
             </div>
         </div>
 
@@ -62,8 +581,11 @@
 
         <!-- General Settings -->
         <section class="admin-card">
-            <div class="admin-card-head">
-                <h2>১. হেডার, ভিডিও গাইড ও সোশ্যাল সেটিংস</h2>
+            <div class="card-head">
+                <div>
+                    <span class="step-pill">STEP 01</span>
+                    <h2>হেডার, হাইলাইট ব্যানার, ভিডিও গাইড ও সোশ্যাল সেটিংস</h2>
+                </div>
             </div>
             <div class="form-grid">
                 <div class="form-group">
@@ -83,7 +605,7 @@
                     <input type="url" id="inpVideoUrl">
                 </div>
                 <div class="form-group full-col">
-                    <label>টিকার বার টেক্সট</label>
+                    <label>গোল্ড/ব্রোঞ্জ হাইলাইট ব্যানার টেক্সট (• দিয়ে আলাদা করুন)</label>
                     <input type="text" id="inpTicker">
                 </div>
                 <div class="form-group full-col">
@@ -111,21 +633,361 @@
 
         <!-- Features Manager -->
         <section class="admin-card">
-            <div class="admin-card-head">
+            <div class="card-head">
                 <div>
-                    <h2>২. ফিচার ও সার্ভিস তালিকা ম্যানেজার</h2>
-                    <p class="muted-small">যেকোনো ফিচারের তথ্য এডিট করুন, ক্যাটাগরি বদলান বা নতুন ফিচার যোগ করুন।</p>
+                    <span class="step-pill">STEP 02</span>
+                    <h2>ফিচার ও সার্ভিস তালিকা ম্যানেজার</h2>
+                    <p class="muted-small">যেকোনো ফিচারের অর্ডার বদলান, তথ্য এডিট করুন বা নতুন ফিচার যুক্ত করুন।</p>
                 </div>
                 <div class="filter-bar">
+                    <select id="categoryFilterSelect" class="filter-select">
+                        <option value="all">সব ক্যাটাগরি</option>
+                        <option value="new">Version 11.0 Brand New</option>
+                        <option value="v10">Version 10 Services</option>
+                        <option value="core">Core & Earlier Services</option>
+                    </select>
                     <input type="text" id="searchFeatureInput" class="search-input" placeholder="🔍 ফিচার খুঁজুন...">
-                    <button class="btn-admin-primary" id="addFeatureBtn">+ নতুন ফিচার যোগ করুন</button>
+                    <button type="button" class="btn-primary" id="addFeatureBtn">+ নতুন ফিচার</button>
                 </div>
             </div>
-            <div id="adminFeaturesContainer" class="admin-feature-list"></div>
+            <div id="adminFeaturesContainer" class="feature-list"></div>
         </section>
     </div>
 
     <script src="data.js"></script>
-    <script src="admin.js"></script>
+    <script>
+        (function () {
+            const STORAGE_KEY = "ivap_site_data_v1";
+            const AUTH_KEY = "ivap_admin_logged";
+            let currentData = null;
+
+            const FALLBACK_DATA = {
+                adminPassword: "admin123",
+                title: "Indian Visa Autofill Pro",
+                versionBadge: "v11.0 MAJOR UPGRADE",
+                toolsBadge: "☆ 15+ TOOLS 100% FREE",
+                ticker: "Startup Captcha Now 0.30 Cr + 1 Free Refill • Previous Visa Extraction • Smart Re-Upload • Print-Ready PDFs",
+                heroSummary: "Version 11.0-এ যুক্ত হলো Previous Visa Extraction, 0.30 Cr Startup Captcha + Free Refill, Medical Hospital Auto-Fill, Smart Re-Upload এবং Print-Ready PDF — সাথে ১৫টিরও বেশি টুল সম্পূর্ণ ফ্রি!",
+                heroSubnote: "যেকোনো ফিচারে ক্লিক করলেই সহজ ভাষায় কিভাবে ব্যবহার করবেন এবং খরচ কত (বেশিরভাগই 100% FREE!) দেখতে পারবেন।",
+                videoUrl: "https://www.facebook.com/",
+                calloutDesc: "Once you extract a profile, unlimited multi-page visa autofill, Visa Undertaking, Minor Consent Form, Indian e-Arrival, Air Suvidha, Travel Tax, Port Tax, 1-Click Photo Upload, Document Compression & Re-Upload, BGD Reprint, Profile Editor, Custom Hotels, and Full Data Backup all cost 0 Credits!",
+                fbUrl: "https://www.facebook.com/",
+                stats: [
+                    { value: "Unlimited", title: "15+ Tools", sub: "100% Free Forever (0 Credits)" },
+                    { value: "0.30 Cr", title: "Startup Captcha + 1st Refill FREE", sub: "Reduced from 0.50 Cr" },
+                    { value: "100% Free", title: "Form Autofill & Compression", sub: "All Pages & Portal-Ready PDFs" }
+                ],
+                features: []
+            };
+
+            function loadData() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) return JSON.parse(saved);
+                } catch (e) {}
+                if (window.DEFAULT_SITE_DATA) {
+                    return JSON.parse(JSON.stringify(window.DEFAULT_SITE_DATA));
+                }
+                return JSON.parse(JSON.stringify(FALLBACK_DATA));
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById("toastMsg");
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.remove("hidden");
+                setTimeout(() => toast.classList.add("hidden"), 3500);
+            }
+
+            function updateKpiStats() {
+                const list = Array.isArray(currentData.features) ? currentData.features : [];
+                const total = list.length;
+                const freeCount = list.filter((f) => Boolean(f.isFree)).length;
+                const paidCount = total - freeCount;
+
+                document.getElementById("kpiTotal").textContent = total;
+                document.getElementById("kpiFree").textContent = freeCount;
+                document.getElementById("kpiPaid").textContent = paidCount;
+            }
+
+            function getCategoryLabel(cat) {
+                if (cat === "new") return "v11.0 Brand New";
+                if (cat === "v10") return "v10 Services";
+                return "Core Services";
+            }
+
+            function populateAdminForm() {
+                document.getElementById("inpTitle").value = currentData.title || "";
+                document.getElementById("inpVersion").value = currentData.versionBadge || "";
+                document.getElementById("inpToolsBadge").value = currentData.toolsBadge || "";
+                document.getElementById("inpVideoUrl").value = currentData.videoUrl || "";
+                document.getElementById("inpTicker").value = currentData.ticker || "";
+                document.getElementById("inpHeroSummary").value = currentData.heroSummary || "";
+                document.getElementById("inpHeroSubnote").value = currentData.heroSubnote || "";
+                document.getElementById("inpCalloutDesc").value = currentData.calloutDesc || "";
+                document.getElementById("inpFbUrl").value = currentData.fbUrl || "";
+
+                updateKpiStats();
+                renderAdminFeatures();
+            }
+
+            function renderAdminFeatures() {
+                const container = document.getElementById("adminFeaturesContainer");
+                container.innerHTML = "";
+
+                const q = (document.getElementById("searchFeatureInput")?.value || "").trim().toLowerCase();
+                const catFilter = document.getElementById("categoryFilterSelect")?.value || "all";
+
+                currentData.features.forEach((feat, index) => {
+                    if (catFilter !== "all" && feat.category !== catFilter) return;
+                    if (
+                        q &&
+                        !(feat.title || "").toLowerCase().includes(q) &&
+                        !(feat.subtitle || "").toLowerCase().includes(q) &&
+                        !(feat.badgeText || "").toLowerCase().includes(q)
+                    ) {
+                        return;
+                    }
+
+                    const isCollapsed = index > 0 && !q && catFilter === "all";
+
+                    const div = document.createElement("div");
+                    div.className = `feature-item ${isCollapsed ? "collapsed" : ""}`;
+                    div.innerHTML = `
+                        <div class="feature-top">
+                            <div class="feature-title-wrap">
+                                <strong>#${index + 1} — ${feat.icon || "✨"} ${feat.title || "নতুন ফিচার"}</strong>
+                                <span class="cat-pill">${getCategoryLabel(feat.category)}</span>
+                            </div>
+                            <div class="feature-controls">
+                                <button type="button" class="btn-mini" data-toggle-card>Edit / Toggle</button>
+                                <button type="button" class="btn-mini" data-up="${index}" title="উপরে নিন">↑</button>
+                                <button type="button" class="btn-mini" data-down="${index}" title="নিচে নিন">↓</button>
+                                <button type="button" class="btn-danger" data-del="${index}">🗑️ মুছুন</button>
+                            </div>
+                        </div>
+                        <div class="feature-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>ক্যাটাগরি</label>
+                                    <select data-field="category" data-idx="${index}">
+                                        <option value="new" ${feat.category === "new" ? "selected" : ""}>Version 11.0 Brand New</option>
+                                        <option value="v10" ${feat.category === "v10" ? "selected" : ""}>Version 10 Services</option>
+                                        <option value="core" ${feat.category === "core" ? "selected" : ""}>Core & Earlier Services</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>আইকন (Emoji)</label>
+                                    <input type="text" data-field="icon" data-idx="${index}" value="${feat.icon || "✨"}">
+                                </div>
+                                <div class="form-group">
+                                    <label>ফিচার টাইটেল</label>
+                                    <input type="text" data-field="title" data-idx="${index}" value="${(feat.title || "").replace(/"/g, "&quot;")}">
+                                </div>
+                                <div class="form-group">
+                                    <label>ক্রেডিট ব্যাজ টেক্সট</label>
+                                    <input type="text" data-field="badgeText" data-idx="${index}" value="${(feat.badgeText || "").replace(/"/g, "&quot;")}">
+                                </div>
+                                <div class="form-group full-col">
+                                    <label>সাব-টাইটেল</label>
+                                    <input type="text" data-field="subtitle" data-idx="${index}" value="${(feat.subtitle || "").replace(/"/g, "&quot;")}">
+                                </div>
+                                <div class="form-group full-col">
+                                    <label>বিস্তারিত বিবরণ</label>
+                                    <textarea rows="2" data-field="description" data-idx="${index}">${feat.description || ""}</textarea>
+                                </div>
+                                <div class="form-group full-col">
+                                    <label>HOW TO USE নির্দেশিকা</label>
+                                    <textarea rows="2" data-field="howToUse" data-idx="${index}">${feat.howToUse || ""}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Cost বিস্তারিত</label>
+                                    <input type="text" data-field="costDetail" data-idx="${index}" value="${(feat.costDetail || "").replace(/"/g, "&quot;")}">
+                                </div>
+                                <div class="form-group">
+                                    <label>ব্যাজ রঙ (Free না Paid?)</label>
+                                    <select data-field="isFree" data-idx="${index}">
+                                        <option value="true" ${feat.isFree ? "selected" : ""}>Green (100% FREE)</option>
+                                        <option value="false" ${!feat.isFree ? "selected" : ""}>Amber (Credit / Paid)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+
+                container.querySelectorAll("[data-toggle-card]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        btn.closest(".feature-item").classList.toggle("collapsed");
+                    });
+                });
+
+                container.querySelectorAll("[data-up]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.dataset.up);
+                        if (idx > 0) {
+                            const temp = currentData.features[idx - 1];
+                            currentData.features[idx - 1] = currentData.features[idx];
+                            currentData.features[idx] = temp;
+                            renderAdminFeatures();
+                        }
+                    });
+                });
+
+                container.querySelectorAll("[data-down]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.dataset.down);
+                        if (idx < currentData.features.length - 1) {
+                            const temp = currentData.features[idx + 1];
+                            currentData.features[idx + 1] = currentData.features[idx];
+                            currentData.features[idx] = temp;
+                            renderAdminFeatures();
+                        }
+                    });
+                });
+
+                container.querySelectorAll("[data-field]").forEach((el) => {
+                    el.addEventListener("input", (e) => {
+                        const idx = Number(e.target.dataset.idx);
+                        const field = e.target.dataset.field;
+                        let val = e.target.value;
+                        if (field === "isFree") {
+                            val = val === "true";
+                            currentData.features[idx][field] = val;
+                            updateKpiStats();
+                        } else {
+                            currentData.features[idx][field] = val;
+                        }
+                    });
+                });
+
+                container.querySelectorAll("[data-del]").forEach((btn) => {
+                    btn.addEventListener("click", (e) => {
+                        const idx = Number(e.target.dataset.del);
+                        currentData.features.splice(idx, 1);
+                        updateKpiStats();
+                        renderAdminFeatures();
+                    });
+                });
+            }
+
+            function syncTopFieldsToData() {
+                currentData.title = document.getElementById("inpTitle").value;
+                currentData.versionBadge = document.getElementById("inpVersion").value;
+                currentData.toolsBadge = document.getElementById("inpToolsBadge").value;
+                currentData.videoUrl = document.getElementById("inpVideoUrl").value;
+                currentData.ticker = document.getElementById("inpTicker").value;
+                currentData.heroSummary = document.getElementById("inpHeroSummary").value;
+                currentData.heroSubnote = document.getElementById("inpHeroSubnote").value;
+                currentData.calloutDesc = document.getElementById("inpCalloutDesc").value;
+                currentData.fbUrl = document.getElementById("inpFbUrl").value;
+
+                const newPass = document.getElementById("inpNewPass").value.trim();
+                if (newPass) {
+                    currentData.adminPassword = newPass;
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                currentData = loadData();
+
+                const loginBox = document.getElementById("loginBox");
+                const adminDashboard = document.getElementById("adminDashboard");
+                const loginBtn = document.getElementById("loginBtn");
+                const logoutBtn = document.getElementById("logoutBtn");
+                const passInput = document.getElementById("adminPassInput");
+                const loginError = document.getElementById("loginError");
+
+                function unlockAdmin() {
+                    loginBox.classList.add("hidden");
+                    adminDashboard.classList.remove("hidden");
+                    populateAdminForm();
+                }
+
+                function lockAdmin() {
+                    sessionStorage.removeItem(AUTH_KEY);
+                    passInput.value = "";
+                    loginError.textContent = "";
+                    adminDashboard.classList.add("hidden");
+                    loginBox.classList.remove("hidden");
+                }
+
+                if (sessionStorage.getItem(AUTH_KEY) === "1") {
+                    unlockAdmin();
+                }
+
+                loginBtn.addEventListener("click", () => {
+                    const expectedPass = currentData.adminPassword || "admin123";
+                    if (passInput.value === expectedPass) {
+                        sessionStorage.setItem(AUTH_KEY, "1");
+                        unlockAdmin();
+                    } else {
+                        loginError.textContent = "ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।";
+                    }
+                });
+
+                logoutBtn.addEventListener("click", () => {
+                    lockAdmin();
+                });
+
+                passInput.addEventListener("keypress", (e) => {
+                    if (e.key === "Enter") loginBtn.click();
+                });
+
+                document.getElementById("searchFeatureInput").addEventListener("input", renderAdminFeatures);
+                document.getElementById("categoryFilterSelect").addEventListener("change", renderAdminFeatures);
+
+                document.getElementById("addFeatureBtn").addEventListener("click", () => {
+                    currentData.features.unshift({
+                        id: "f_" + Date.now(),
+                        category: "new",
+                        icon: "🆕",
+                        title: "নতুন ফিচারের নাম",
+                        subtitle: "সংক্ষিপ্ত বিবরণ লিখুন",
+                        badgeText: "100% FREE",
+                        isFree: true,
+                        defaultOpen: false,
+                        description: "ফিচারটি কীভাবে কাজ করে তার বিস্তারিত লিখুন।",
+                        howToUse: "Step 1 > Step 2 > Step 3",
+                        costDetail: "0 Credits (100% FREE)."
+                    });
+                    updateKpiStats();
+                    renderAdminFeatures();
+                });
+
+                document.getElementById("saveLocalBtn").addEventListener("click", () => {
+                    syncTopFieldsToData();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+                    showToast("✅ ব্রাউজারে প্রিভিউ সেভ হয়েছে! 'Live Page' বাটনে ক্লিক করে দেখতে পারেন।");
+                });
+
+                document.getElementById("exportDataBtn").addEventListener("click", () => {
+                    syncTopFieldsToData();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+
+                    const fileContent = "window.DEFAULT_SITE_DATA = " + JSON.stringify(currentData, null, 4) + ";\n";
+                    const blob = new Blob([fileContent], { type: "application/javascript;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "data.js";
+                    a.click();
+                    URL.revokeObjectURL(url);
+
+                    showToast("⬇️ নতুন data.js ডাউনলোড হয়েছে! এটি GitHub রিপোজিটরিতে আপলোড করে রিপ্লেস দিন।");
+                });
+
+                document.getElementById("resetBtn").addEventListener("click", () => {
+                    if (confirm("সব পরিবর্তন মুছে ডিফল্ট ডাটায় ফিরে যেতে চান?")) {
+                        localStorage.removeItem(STORAGE_KEY);
+                        currentData = JSON.parse(JSON.stringify(window.DEFAULT_SITE_DATA || FALLBACK_DATA));
+                        populateAdminForm();
+                        showToast("↺ ডিফল্ট ডাটা রিস্টোর করা হয়েছে।");
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
