@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Indian Visa Autofill Pro",
-  "version": "11.5.0",
-  "description": "Autofill Indian Visa, e-Arrival, Air Suvidha, Travel Tax & Port Tax portals with automatic Gmail registration/login, auto-open update.html on Chrome profile login, dynamic Chrome toolbar icon changer, WhatsApp update alerts, backup export/import, and side panel.",
+  "name": "Visa Autofill",
+  "version": "11.7.0",
+  "description": "Autofill any country visa form, e-Arrival, Air Suvidha, Travel Tax & Port Tax portals with profile sync, alerts, and side panel.",
   "permissions": ["storage", "activeTab", "scripting", "sidePanel", "identity", "identity.email", "tabs"],
   "host_permissions": [
     "https://*.ivacbd.com/*",
@@ -14,7 +14,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Indian Visa Autofill Pro"
+    "default_title": "Visa Autofill"
   },
   "side_panel": {
     "default_path": "popup.html"

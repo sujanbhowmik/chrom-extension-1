@@ -23,14 +23,14 @@ function autofillFormFields(profile, options = {}) {
   }
 
   const rules = [
-    { keys: ["passport", "ppt_no", "passport_no", "passportnumber"], val: profile.passportNo },
-    { keys: ["given_name", "applicant_name", "full_name", "fullname", "name", "surname"], val: profile.fullName },
-    { keys: ["dob", "birth", "date_of_birth", "dateofbirth"], val: profile.dob },
-    { keys: ["email", "mail"], val: profile.email },
-    { keys: ["phone", "mobile", "contact", "tel"], val: profile.phone },
-    { keys: ["address", "present_address", "street"], val: profile.address },
-    { keys: ["hospital", "medical", "doctor"], val: profile.hospitalRef },
-    { keys: ["application_id", "file_no", "bgd", "webfile"], val: profile.bgdId }
+    { keys: ["passport", "ppt_no", "passport_no", "passportnumber", "travel_doc", "document_number"], val: profile.passportNo },
+    { keys: ["given_name", "applicant_name", "full_name", "fullname", "first_name", "firstname", "name", "surname", "last_name"], val: profile.fullName },
+    { keys: ["dob", "birth", "date_of_birth", "dateofbirth", "birthdate"], val: profile.dob },
+    { keys: ["email", "mail", "e-mail"], val: profile.email },
+    { keys: ["phone", "mobile", "contact", "tel", "telephone"], val: profile.phone },
+    { keys: ["address", "present_address", "street", "city", "residence"], val: profile.address },
+    { keys: ["hospital", "medical", "doctor", "hotel", "destination", "host"], val: profile.hospitalRef },
+    { keys: ["application_id", "file_no", "bgd", "webfile", "reference", "arn"], val: profile.bgdId }
   ];
 
   let count = 0;

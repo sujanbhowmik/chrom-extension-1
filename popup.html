@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Indian Visa Autofill Pro</title>
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E" />
+  <title>Visa Autofill</title>
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EVA%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <header class="ext-header">
     <div class="ext-brand">
       <img id="headerBrandIcon" class="brand-logo-img" alt="Logo" />
-      <h1>Indian Visa Autofill Pro</h1>
+      <h1>Visa Autofill</h1>
     </div>
     <div class="ext-win-actions">
-      <a href="update.html" target="_blank" class="icon-btn" title="What's New / Update Page">✨</a>
+      <a href="update.html" target="_blank" class="icon-btn" title="What's New in v11.0">✨</a>
       <a href="admin.html" target="_blank" class="icon-btn" title="Admin Panel">⚙️</a>
       <button type="button" id="closeBtn" class="icon-btn" title="Close">✕</button>
     </div>
@@ -22,9 +22,9 @@
 
   <section id="loginView" class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-logo">🛡️</div>
+      <div class="auth-logo">🌍</div>
       <h2>অ্যাকাউন্টে লগিন করুন</h2>
-      <p>Gmail দিয়ে অটোমেটিক রেজিস্টার ও লগিন করুন, অথবা ইমেইল ও পাসওয়ার্ড ব্যবহার করুন।</p>
+      <p>যেকোনো দেশের ভিসা ফর্ম অটোফিল করতে Gmail দিয়ে লগিন করুন, অথবা ইমেইল ও পাসওয়ার্ড ব্যবহার করুন।</p>
 
       <button type="button" id="gmailLoginBtn" class="btn-gmail-login">
         <span class="g-badge">G</span> Continue with Gmail (Auto Register &amp; Login)
@@ -123,7 +123,7 @@
           <input type="file" id="photoFileInput" accept="image/*" />
         </div>
         <div class="mini-upload">
-          <label>Passport / BGD File</label>
+          <label>Passport / Visa File</label>
           <input type="file" id="extraFileInput" accept=".pdf,image/*" />
         </div>
       </div>
@@ -133,7 +133,7 @@
         <input type="text" id="inpPassportNo" placeholder="Passport No (e.g. A12345678)" />
         <input type="text" id="inpDob" placeholder="DOB (DD/MM/YYYY)" />
         <input type="text" id="inpPhone" placeholder="Mobile Number" />
-        <input type="text" id="inpHospitalRef" placeholder="Indian Hospital / Hotel / Address" />
+        <input type="text" id="inpHospitalRef" placeholder="Destination Hotel / Hospital / Address" />
       </div>
 
       <button type="button" id="extractBtn" class="btn-extract-full">
@@ -141,7 +141,7 @@
       </button>
 
       <div class="autofill-single-row">
-        <button type="button" id="autofillPortalBtn" class="btn-autofill-now">⚡ Autofill Active IVAC Tab</button>
+        <button type="button" id="autofillPortalBtn" class="btn-autofill-now">⚡ Autofill Active Visa Tab (Any Country)</button>
       </div>
     </section>
 
@@ -280,7 +280,7 @@
       </div>
       <div class="modal-form">
         <label class="check-row"><input type="checkbox" id="chkAutoCaptcha" checked /> Auto Focus &amp; Assist Captcha</label>
-        <label class="check-row"><input type="checkbox" id="chkBlockPopups" checked /> Block IVAC Annoying Popups</label>
+        <label class="check-row"><input type="checkbox" id="chkBlockPopups" checked /> Block Visa Portal Annoying Popups</label>
         <button type="button" id="saveCaptchaSettingsBtn" class="btn-primary full">Save Settings</button>
       </div>
     </div>
@@ -294,7 +294,7 @@
       </div>
       <div id="tempIdsList" class="temp-list"></div>
       <div class="modal-form" style="margin-top:8px;">
-        <input type="text" id="newTempIdInput" placeholder="নতুন Temp ID লিখুন (e.g. BGDV123456)" />
+        <input type="text" id="newTempIdInput" placeholder="নতুন Temp ID লিখুন (e.g. VISA123456)" />
         <button type="button" id="addTempIdBtn" class="btn-primary full">+ Save Temp ID</button>
       </div>
     </div>

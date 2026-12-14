@@ -1,11 +1,8 @@
-# Indian Visa Autofill Pro (v11.5.0)
+# Visa Autofill (v11.6.0)
 
-Chrome Extension & Web Admin Panel for IVAC, e-Arrival, Air Suvidha, Travel Tax, and Port Tax autofill.
+Chrome Extension & Web Admin Panel for filling out any country visa form, e-Arrival, Air Suvidha, Travel Tax, and Port Tax portals.
 
-## New in v11.5.0
-- **`update.html` Auto-Open on Chrome Profile Login & Extension Install/Startup:** Automatically opens `chrome-extension://<id>/update.html` in a new browser tab when the user logs into their Chrome profile, starts Chrome, or installs/updates the extension.
-- **Admin Panel Update Page Control:** Manage release version, changelog notes, and WhatsApp update channel link from `admin.html`.
-
-## GitHub Pages Setup
-1. Upload all files directly into the root of your GitHub repository.
-2. Go to **Repository Settings → Pages → Build and deployment**, choose **Deploy from a branch** (`main`, `/ (root)`), and click **Save**.
+## Features in v11.6.0
+- **Global Visa Form Autofill:** Fill out any country visa application form seamlessly using saved applicant profiles.
+- **Full v11.0 Update Page (`update.html` & `update.js`):** Interactive feature cards (click any feature to expand step-by-step instructions and credit cost), 15+ Free Tools highlight, 0.30 Cr Startup Captcha + 1st Refill FREE details, video tutorial section, Previous Services, and Facebook follow section.
+- **Auto-Open on Chrome Profile Login & Startup:** Automatically opens `update.html` in a new tab when signing into a Chrome profile, starting Chrome, or installing/updating the extension.

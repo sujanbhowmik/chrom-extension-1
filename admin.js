@@ -1,5 +1,89 @@
 const DB_KEY = "ivap_db";
-const DEFAULT_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E";
+const DEFAULT_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EVA%3C/text%3E%3C/svg%3E";
+
+const DEFAULT_UPDATE_PAGE_DATA = {
+  videoTitle: "কিভাবে সব সার্ভিস অ্যাক্টিভ ও ব্যবহার করবেন? (ভিডিও গাইড)",
+  videoSubtitle: "সম্পূর্ণ ভিডিও টিউটোরিয়াল দেখতে এখানে ক্লিক করুন",
+  videoBtnText: "Watch Full Tutorial",
+  tutorialUrl: "https://www.youtube.com/results?search_query=Visa+Autofill+Extension+Tutorial",
+  versionBadge: "☆ VERSION 11.0 — BRAND NEW UPDATES",
+  mainHeading: "What's New in v11.0",
+  subHeading: "Click any feature below to see step-by-step instructions and exact credit cost.",
+  features: [
+    {
+      id: "feat_startup_captcha",
+      icon: "🛡️",
+      iconTheme: "mint",
+      title: "Startup Captcha Price Drop (0.30 Cr) + 1 Free Refill",
+      subtitle: "Cheaper Page 0 auto-captcha, 1 free retry if wrong, and 1-click Turn On button",
+      badgeText: "0.30 Cr • 1st Refill FREE",
+      badgeTheme: "amber",
+      description: "Page 0 Startup Captcha cost is reduced from 0.50 Cr to 0.30 Cr. If the first captcha looks wrong, you get 1 FREE refill right on the page. If Auto Captcha is turned OFF, a quick \"Turn on auto captcha (Only 0.3 credit)\" button lets you turn it on and fill instantly.",
+      howToUse: "Go to Visa Application Website (Page 0) > Start Autofill (captcha fills automatically for 0.30 Cr) > If captcha is wrong, click Free Refill if wrong (reloads a new image & fills it for FREE) > Need another retry? Click Refill Captcha (0.30 cr).",
+      costSummary: "0.30 Credits for initial solve • 0 Credits (FREE) for 1st Refill • 0.30 Credits for additional retries."
+    },
+    {
+      id: "feat_any_country_autofill",
+      icon: "🌍",
+      iconTheme: "indigo",
+      title: "Any Country Visa Form Autofill",
+      subtitle: "Fill out any country visa application form worldwide in one click using saved profiles",
+      badgeText: "100% FREE",
+      badgeTheme: "green",
+      description: "Fill out any country visa application form seamlessly using your saved applicant profiles. Smart field matching detects passport numbers, applicant names, dates of birth, contact numbers, addresses, and travel details across international visa portals.",
+      howToUse: "Select or extract an applicant profile > Open any country visa application page in Chrome > Click Autofill Active Visa Tab to populate matching fields automatically.",
+      costSummary: "0 Credits (100% FREE for unlimited visa form autofill across all countries)."
+    },
+    {
+      id: "feat_prev_visa",
+      icon: "🛂",
+      iconTheme: "sky",
+      title: "Previous Visa Extraction & Medical Auto-Fill",
+      subtitle: "Extract previous visa details & auto-fill hospital/hotel fields without manual typing",
+      badgeText: "100% FREE",
+      badgeTheme: "green",
+      description: "Automatically maps previous visa details, hospital/doctor references, and travel itinerary fields into your applicant profile so returning travelers complete forms faster with zero typing errors.",
+      howToUse: "Extract BGD PDF or Passport > Review saved details > Click Autofill Active Visa Tab on the target portal.",
+      costSummary: "0 Credits (100% FREE with saved applicant profiles)."
+    },
+    {
+      id: "feat_smart_reupload_pdf",
+      icon: "📄",
+      iconTheme: "amber",
+      title: "Smart Re-Upload & Print-Ready PDFs",
+      subtitle: "Smooth photo/document re-upload and clean print-ready Cover Letter, NOC & Undertaking",
+      badgeText: "100% FREE",
+      badgeTheme: "green",
+      description: "Re-attach applicant photos and documents smoothly when portal checks trigger, and generate clean print-ready A4 PDFs directly from saved applicant profiles.",
+      howToUse: "Select an applicant profile > Open Additional Services > Choose Cover Letter, NOC, or Undertaking to generate and print.",
+      costSummary: "0 Credits for standard templates (custom letter rates apply only if set in Admin Panel)."
+    }
+  ]
+};
+
+function normalizeExternalUrl(rawUrl, fallbackUrl) {
+  let u = (rawUrl || "").trim();
+  if (!u) return fallbackUrl;
+  if (/^file:\/\//i.test(u)) return fallbackUrl;
+  if (!/^https?:\/\//i.test(u)) {
+    u = "https://" + u.replace(/^\/+/, "");
+  }
+  try {
+    const parsed = new URL(u);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+  } catch (e) {}
+  return fallbackUrl;
+}
+
+function escapeAttr(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
 let db = null;
 let selectedUserIdForReport = null;
@@ -57,8 +141,7 @@ async function loadDb() {
         faviconDataUrl: DEFAULT_FAVICON,
         extensionIconDataUrl: "",
         autoOpenUpdatePage: true,
-        updateHeadline: "এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!",
-        updateNotes: "নতুন ভার্সনে যুক্ত হয়েছে Chrome প্রোফাইল লগিন করার সাথে সাথে অটোমেটিক আপডেট পেইজ ওপেন, ১-ক্লিক Gmail অটো-রেজিস্টার/লগিন, এডমিন প্যানেল থেকে টুলবার আইকন পরিবর্তন এবং ইউজার-ভিত্তিক Passport ও BGD এক্সট্রাক্ট রিপোর্ট।",
+        updatePageData: JSON.parse(JSON.stringify(DEFAULT_UPDATE_PAGE_DATA)),
         servicePrices: {}
       },
       payments: [],
@@ -71,6 +154,12 @@ async function loadDb() {
   if (!loaded.adminConfig.adminPassword) loaded.adminConfig.adminPassword = "admin123";
   if (!loaded.adminConfig.faviconDataUrl) loaded.adminConfig.faviconDataUrl = DEFAULT_FAVICON;
   if (typeof loaded.adminConfig.extensionIconDataUrl !== "string") loaded.adminConfig.extensionIconDataUrl = "";
+  if (!loaded.adminConfig.updatePageData) {
+    loaded.adminConfig.updatePageData = JSON.parse(JSON.stringify(DEFAULT_UPDATE_PAGE_DATA));
+    if (loaded.adminConfig.tutorialUrl) {
+      loaded.adminConfig.updatePageData.tutorialUrl = loaded.adminConfig.tutorialUrl;
+    }
+  }
   if (!loaded.adminConfig.servicePrices) loaded.adminConfig.servicePrices = {};
   if (!Array.isArray(loaded.users)) loaded.users = [];
   if (!Array.isArray(loaded.profiles)) loaded.profiles = [];
@@ -123,6 +212,140 @@ function resizeImageToPngDataUrl(file, size = 128) {
   });
 }
 
+function renderUpdatePageEditor() {
+  const upd = {
+    ...DEFAULT_UPDATE_PAGE_DATA,
+    ...(db.adminConfig.updatePageData || {})
+  };
+
+  document.getElementById("updVideoTitle").value = upd.videoTitle || "";
+  document.getElementById("updVideoSubtitle").value = upd.videoSubtitle || "";
+  document.getElementById("updVideoBtnText").value = upd.videoBtnText || "";
+  document.getElementById("cfgTutorialUrl").value = upd.tutorialUrl || db.adminConfig.tutorialUrl || "";
+  document.getElementById("updVersionBadge").value = upd.versionBadge || "";
+  document.getElementById("updMainHeading").value = upd.mainHeading || "";
+  document.getElementById("updSubHeading").value = upd.subHeading || "";
+  document.getElementById("cfgFacebookUrl").value = db.adminConfig.facebookUrl || "";
+  document.getElementById("cfgAutoOpenUpdate").checked = db.adminConfig.autoOpenUpdatePage !== false;
+
+  const features = Array.isArray(upd.features) ? upd.features : [];
+  const container = document.getElementById("updateFeaturesEditorList");
+
+  container.innerHTML = features
+    .map(
+      (f, idx) => `
+      <div class="feat-editor-card" data-feat-idx="${idx}">
+        <div class="feat-editor-top">
+          <strong>কার্ড #${idx + 1}: ${escapeAttr(f.title || "Untitled Feature")}</strong>
+          <button type="button" class="btn-red" data-del-feat="${idx}">🗑️ মুছুন</button>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div>
+            <label>আইকন (Emoji)</label>
+            <input type="text" data-f-field="icon" value="${escapeAttr(f.icon || "🛡️")}" />
+          </div>
+          <div>
+            <label>আইকন ব্যাকগ্রাউন্ড রঙ</label>
+            <select data-f-field="iconTheme">
+              <option value="mint" ${f.iconTheme === "mint" ? "selected" : ""}>Mint Green</option>
+              <option value="indigo" ${f.iconTheme === "indigo" ? "selected" : ""}>Indigo Blue</option>
+              <option value="amber" ${f.iconTheme === "amber" ? "selected" : ""}>Amber Gold</option>
+              <option value="sky" ${f.iconTheme === "sky" ? "selected" : ""}>Sky Cyan</option>
+            </select>
+          </div>
+          <div>
+            <label>ডানপাশের ব্যাজ রঙ</label>
+            <select data-f-field="badgeTheme">
+              <option value="amber" ${f.badgeTheme === "amber" ? "selected" : ""}>Amber / Yellow</option>
+              <option value="green" ${f.badgeTheme === "green" ? "selected" : ""}>Green (FREE)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label>ফিচারের শিরোনাম (Title)</label>
+            <input type="text" data-f-field="title" value="${escapeAttr(f.title)}" />
+          </div>
+          <div>
+            <label>ডানপাশের ব্যাজ লেখা (Cost Badge Text)</label>
+            <input type="text" data-f-field="badgeText" value="${escapeAttr(f.badgeText)}" />
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label>ছোট সাব-টাইটেল (Subtitle)</label>
+          <input type="text" data-f-field="subtitle" value="${escapeAttr(f.subtitle)}" />
+        </div>
+        <div style="margin-bottom:8px;">
+          <label>বিস্তারিত বিবরণ (Description)</label>
+          <textarea data-f-field="description">${escapeAttr(f.description)}</textarea>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>HOW TO USE (ধাপগুলো &gt; চিহ্ন দিয়ে লিখুন)</label>
+            <textarea data-f-field="howToUse">${escapeAttr(f.howToUse)}</textarea>
+          </div>
+          <div>
+            <label>Cost লাইন (Cost Summary)</label>
+            <textarea data-f-field="costSummary">${escapeAttr(f.costSummary)}</textarea>
+          </div>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  container.querySelectorAll("[data-del-feat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      syncUpdateEditorToState();
+      const idx = Number(btn.dataset.delFeat);
+      db.adminConfig.updatePageData.features.splice(idx, 1);
+      renderUpdatePageEditor();
+    });
+  });
+}
+
+function syncUpdateEditorToState() {
+  const rawTut = document.getElementById("cfgTutorialUrl").value.trim();
+  const rawFb = document.getElementById("cfgFacebookUrl").value.trim();
+  const cleanTut = rawTut ? normalizeExternalUrl(rawTut, "") : "";
+  const cleanFb = rawFb ? normalizeExternalUrl(rawFb, "") : "";
+
+  document.getElementById("cfgTutorialUrl").value = cleanTut;
+  document.getElementById("cfgFacebookUrl").value = cleanFb;
+
+  const updatedFeatures = [];
+  document.querySelectorAll(".feat-editor-card").forEach((card, idx) => {
+    const getVal = (field) => card.querySelector(`[data-f-field="${field}"]`)?.value.trim() || "";
+    updatedFeatures.push({
+      id: "feat_" + idx + "_" + Date.now(),
+      icon: getVal("icon") || "🛡️",
+      iconTheme: getVal("iconTheme") || "mint",
+      badgeTheme: getVal("badgeTheme") || "amber",
+      title: getVal("title"),
+      badgeText: getVal("badgeText"),
+      subtitle: getVal("subtitle"),
+      description: getVal("description"),
+      howToUse: getVal("howToUse"),
+      costSummary: getVal("costSummary")
+    });
+  });
+
+  db.adminConfig.tutorialUrl = cleanTut;
+  db.adminConfig.facebookUrl = cleanFb;
+  db.adminConfig.autoOpenUpdatePage = document.getElementById("cfgAutoOpenUpdate").checked;
+
+  db.adminConfig.updatePageData = {
+    videoTitle: document.getElementById("updVideoTitle").value.trim(),
+    videoSubtitle: document.getElementById("updVideoSubtitle").value.trim(),
+    videoBtnText: document.getElementById("updVideoBtnText").value.trim(),
+    tutorialUrl: cleanTut,
+    versionBadge: document.getElementById("updVersionBadge").value.trim(),
+    mainHeading: document.getElementById("updMainHeading").value.trim(),
+    subHeading: document.getElementById("updSubHeading").value.trim(),
+    features: updatedFeatures
+  };
+}
+
 function getUserStats(user) {
   const userProfiles = (db.profiles || []).filter(
     (p) => p.ownerUserId === user.id || (p.ownerEmail && p.ownerEmail.toLowerCase() === user.email.toLowerCase())
@@ -134,12 +357,7 @@ function getUserStats(user) {
     (s) => s.userId === user.id || (s.userEmail && s.userEmail.toLowerCase() === user.email.toLowerCase())
   );
 
-  return {
-    userProfiles,
-    passportExtracts,
-    bgdExtracts,
-    userServices
-  };
+  return { userProfiles, passportExtracts, bgdExtracts, userServices };
 }
 
 function renderSelectedUserReport() {
@@ -243,6 +461,8 @@ function renderPricingInputs() {
 
 function renderDashboard() {
   applyBrandingPreviews();
+  renderUpdatePageEditor();
+
   const users = db.users || [];
   const payments = db.payments || [];
   const totalLogins = users.reduce((sum, u) => sum + Number(u.loginCount || 0), 0);
@@ -254,13 +474,6 @@ function renderDashboard() {
   document.getElementById("statLogins").textContent = totalLogins;
   document.getElementById("statPayments").textContent = payments.length;
   document.getElementById("statApprovedAmt").textContent = `৳${approvedAmt}`;
-
-  document.getElementById("cfgUpdateHeadline").value =
-    db.adminConfig.updateHeadline || "এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!";
-  document.getElementById("cfgUpdateNotes").value =
-    db.adminConfig.updateNotes || "";
-  document.getElementById("cfgAutoOpenUpdate").checked =
-    db.adminConfig.autoOpenUpdatePage !== false;
 
   renderSelectedUserReport();
   renderPricingInputs();
@@ -339,6 +552,25 @@ function renderDashboard() {
   });
 }
 
+async function persistAllSettings(msgText = "✅ সব পরিবর্তন সফলভাবে সেভ হয়েছে!") {
+  syncUpdateEditorToState();
+
+  const updatedPrices = {};
+  document.querySelectorAll("[data-price-key]").forEach((inp) => {
+    updatedPrices[inp.dataset.priceKey] = Number(inp.value || 0);
+  });
+  db.adminConfig.servicePrices = updatedPrices;
+
+  const newPass = document.getElementById("newAdminPassInput").value.trim();
+  if (newPass) {
+    db.adminConfig.adminPassword = newPass;
+    document.getElementById("newAdminPassInput").value = "";
+  }
+
+  await saveDb();
+  alert(msgText);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   db = await loadDb();
   applyBrandingPreviews();
@@ -368,6 +600,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
       document.getElementById("adminLoginErr").textContent = "ভুল এডমিন পাসওয়ার্ড! ডিফল্ট পাসওয়ার্ড admin123 দিন।";
     }
+  });
+
+  document.getElementById("addUpdateFeatureBtn").addEventListener("click", () => {
+    syncUpdateEditorToState();
+    db.adminConfig.updatePageData.features.push({
+      id: "feat_" + Date.now(),
+      icon: "✨",
+      iconTheme: "indigo",
+      badgeTheme: "green",
+      title: "New Feature Title",
+      badgeText: "100% FREE",
+      subtitle: "Short feature summary here",
+      description: "Detailed explanation of how this feature works.",
+      howToUse: "Step 1 > Step 2 > Step 3",
+      costSummary: "0 Credits (FREE)"
+    });
+    renderUpdatePageEditor();
+  });
+
+  document.getElementById("resetUpdatePageBtn").addEventListener("click", async () => {
+    if (!confirm("আপনি কি Update Page-এর সব লেখা ডিফল্ট অবস্থায় ফিরিয়ে নিতে চান?")) return;
+    db.adminConfig.updatePageData = JSON.parse(JSON.stringify(DEFAULT_UPDATE_PAGE_DATA));
+    await saveDb();
+    renderUpdatePageEditor();
+    alert("↺ Update Page ডিফল্ট অবস্থায় রিসেট হয়েছে!");
+  });
+
+  document.getElementById("saveUpdateSectionBtn").addEventListener("click", () => {
+    persistAllSettings("✅ Update Page-এর সব তথ্য ও লিংক সেভ হয়েছে!");
+  });
+
+  document.getElementById("savePricingBtn").addEventListener("click", () => {
+    persistAllSettings("✅ Update Page, সার্ভিস রেট ও সব সেটিংস সেভ হয়েছে!");
   });
 
   document.getElementById("userReportSelect").addEventListener("change", (e) => {
@@ -432,26 +697,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     await saveDb();
     applyBrandingPreviews();
     alert("↺ ডিফল্ট Favicon ফিরিয়ে আনা হয়েছে।");
-  });
-
-  document.getElementById("savePricingBtn").addEventListener("click", async () => {
-    const updated = {};
-    document.querySelectorAll("[data-price-key]").forEach((inp) => {
-      updated[inp.dataset.priceKey] = Number(inp.value || 0);
-    });
-    db.adminConfig.servicePrices = updated;
-
-    db.adminConfig.updateHeadline = document.getElementById("cfgUpdateHeadline").value.trim();
-    db.adminConfig.updateNotes = document.getElementById("cfgUpdateNotes").value.trim();
-    db.adminConfig.autoOpenUpdatePage = document.getElementById("cfgAutoOpenUpdate").checked;
-
-    const newPass = document.getElementById("newAdminPassInput").value.trim();
-    if (newPass) {
-      db.adminConfig.adminPassword = newPass;
-      document.getElementById("newAdminPassInput").value = "";
-    }
-
-    await saveDb();
-    alert("✅ সার্ভিস রেট, আপডেট পেইজ ও সেটিংস সেভ হয়েছে!");
   });
 });

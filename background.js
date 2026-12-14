@@ -1,4 +1,4 @@
-const DEFAULT_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EIV%3C/text%3E%3C/svg%3E";
+const DEFAULT_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-size='21' font-weight='800'%3EVA%3C/text%3E%3C/svg%3E";
 
 const DEFAULT_DB = {
   users: [
@@ -22,8 +22,6 @@ const DEFAULT_DB = {
     faviconDataUrl: DEFAULT_FAVICON,
     extensionIconDataUrl: "",
     autoOpenUpdatePage: true,
-    updateHeadline: "এক্সটেনশনটি সফলভাবে আপডেট ও সক্রিয় হয়েছে!",
-    updateNotes: "নতুন ভার্সনে যুক্ত হয়েছে Chrome প্রোফাইল লগিন করার সাথে সাথে অটোমেটিক আপডেট পেইজ ওপেন, ১-ক্লিক Gmail অটো-রেজিস্টার/লগিন, এডমিন প্যানেল থেকে টুলবার আইকন পরিবর্তন এবং ইউজার-ভিত্তিক Passport ও BGD এক্সট্রাক্ট রিপোর্ট।",
     servicePrices: {
       bgdExtract: 2,
       passportExtract50: 2,
@@ -60,9 +58,9 @@ const DEFAULT_DB = {
   profiles: [],
   tempIds: [
     {
-      id: "TEMP-IVAC-901",
+      id: "TEMP-VISA-901",
       applicant: "Sample Applicant",
-      portal: "IVAC",
+      portal: "Global Visa",
       createdAt: "2026-12-10"
     }
   ],
@@ -72,7 +70,7 @@ const DEFAULT_DB = {
 
 async function openUpdatePageInNewTab(forceOpen = false) {
   try {
-    const res = await chrome.storage.local.get(["ivap_db", "ivap_last_opened_profile_email"]);
+    const res = await chrome.storage.local.get(["ivap_db"]);
     const db = res.ivap_db || DEFAULT_DB;
     if (!forceOpen && db.adminConfig && db.adminConfig.autoOpenUpdatePage === false) {
       return;
@@ -152,7 +150,7 @@ async function applyToolbarExtensionIcon(dataUrl) {
       ctx.font = "800 22px Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("IV", 32, 34);
+      ctx.fillText("VA", 32, 34);
       const imgData = ctx.getImageData(0, 0, 64, 64);
       await chrome.action.setIcon({ imageData: { 64: imgData } });
       return;
@@ -182,7 +180,6 @@ async function syncToolbarIconFromStorage() {
   await applyToolbarExtensionIcon(customExtIcon);
 }
 
-// 1. Automatically open update.html when extension is installed or updated
 chrome.runtime.onInstalled.addListener(async (details) => {
   const existing = await chrome.storage.local.get(["ivap_db"]);
   if (!existing.ivap_db) {
@@ -195,14 +192,12 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   }
 });
 
-// 2. Automatically open update.html when Chrome profile starts up
 chrome.runtime.onStartup.addListener(async () => {
   await syncToolbarIconFromStorage();
   await autoSyncChromeProfileAndNotify("startup");
   await openUpdatePageInNewTab(false);
 });
 
-// 3. Automatically open update.html immediately when user signs into Chrome Profile
 if (chrome.identity && chrome.identity.onSignInChanged) {
   chrome.identity.onSignInChanged.addListener(async (account, signedIn) => {
     if (signedIn) {
@@ -244,7 +239,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         { type: "RUN_AUTOFILL", profile: msg.profile, options: msg.options },
         (res) => {
           if (chrome.runtime.lastError) {
-            sendResponse({ ok: false, error: "এই পেজে অটোফিল স্ক্রিপ্ট চালু করা যায়নি। IVAC বা ওয়েব ফর্ম পেজ রিলোড করে আবার চেষ্টা করুন।" });
+            sendResponse({ ok: false, error: "এই পেজে অটোফিল স্ক্রিপ্ট চালু করা যায়নি। ভিসা ফর্ম বা ওয়েব পেজ রিলোড করে আবার চেষ্টা করুন।" });
           } else {
             sendResponse(res || { ok: true, filledCount: 0 });
           }
